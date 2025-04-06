@@ -3,7 +3,7 @@
 ## Step One: Download
 * Download pihole_munin_
 ```
-curl -sSL https://pihole-munin.sainternet.xyz -o pihole_munin_ && chmod +x pihole_munin_
+curl -sSL pihole-munin.sainternet.xyz -o pihole_munin_ && chmod +x pihole_munin_
 ```
 
 ## Step Two: Install
