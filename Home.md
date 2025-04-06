@@ -1,6 +1,8 @@
 # pihole_munin_
 
-Munin plugins for monitoring various Pi-hole® ≥ 6.0 statistics.
+[Munin](https://munin-monitoring.org) [plugins](https://gallery.munin-monitoring.org) for monitoring various [Pi-hole®](https://github.com/pi-hole/pi-hole) ≥ 6.0 statistics.
+
+Simple as [one](https://github.com/saint-lascivious/pihole_munin_/wiki/Install#step-one-download), [two](https://github.com/saint-lascivious/pihole_munin_/wiki/Install#step-two-install), […three](https://github.com/saint-lascivious/pihole_munin_/wiki/Install#step-three-wait).
 
 [code_of_conduct]: Code_of_Conduct
 [command_list]: Command_List
