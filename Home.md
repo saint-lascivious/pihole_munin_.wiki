@@ -1,9 +1,9 @@
-# pihole_munin_
-![alt text][epic_handshake_]
+<h1>pihole_munin_</h1>
+<p align="center">
+    <img src="https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/misc/epic_handshake_.png" alt="Munin plugins for monitoring various Pi-hole® ≥ 6.0 statistics."/>
+</p>
 
-[epic_handshake_]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/misc/epic_handshake_.png "Munin plugins for monitoring various Pi-hole® ≥ 6.0 statistics."
-
-[Munin](https://munin-monitoring.org) [plugins](https://gallery.munin-monitoring.org) for monitoring various [Pi-hole®](https://github.com/pi-hole/pi-hole) ≥ 6.0 statistics.
+<p>[Munin](https://munin-monitoring.org) [plugins](https://gallery.munin-monitoring.org) for monitoring various [Pi-hole®](https://github.com/pi-hole/pi-hole) ≥ 6.0 statistics.</p>
 
 [code_of_conduct]: Code_of_Conduct
 [command_list]: Command_List
