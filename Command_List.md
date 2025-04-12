@@ -7,11 +7,7 @@
 | Option | Function |
 | --- | --- |
 | `admin` | [Plugin administrative actions.](https://github.com/saint-lascivious/pihole_munin_/wiki/Command_List#admin) |
-| `autoconf` | Munin plugin action, autoconfiguration viability. |
-| `config` | Munin plugin action, configure plugin. |
-| `fetch` | Munin plugin action, fetch plugin data. |
 | `help` | [Display usage information.](https://github.com/saint-lascivious/pihole_munin_/wiki/Command_List#help) |
-| `suggest` | Munin plugin action, suggest plugins. |
 | `version` | [Display pihole_munin_ version.](https://github.com/saint-lascivious/pihole_munin_/wiki/Command_List#version) |
 
 Example: `pihole_munin_ admin install`
@@ -28,10 +24,10 @@ Perform `pihole_munin_` Administrative functions.
 
 | Option | Function |
 | --- | --- |
-| `add` | Add a variable to the config. |
-| `install` | Install and enable plugins. |
-| `list` | List all available variables. |
-| `remove` | Remove a variable from the config. |
+| `add` | Add a variable to the plugin configuration file. |
+| `install` | Install and enable all plugins. |
+| `list` | List variables from the plugin configuration file. |
+| `remove` | Remove a variable from the plugin configuration file. |
 | `uninstall` | Remove and disable all plugins. |
 
 The plugin can be configured manually, or via the command line using the `admin` command.
@@ -83,4 +79,4 @@ Display `pihole_munin_` usage information.
 | --- | --- |
 | `version` | Display version. |
 
-Display `pihole_munin_` version.
+Display the `pihole_munin_` plugin version.
