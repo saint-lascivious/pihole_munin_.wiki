@@ -11,6 +11,8 @@ curl -sSL https://raw.githubusercontent.com/saint-lascivious/pihole_munin_/refs/
 ```
 ./pihole_munin_ install
 ```
+[command_list]: Command_List
+Refer to the [Command List][command_list] for more detail.
 
 ## Step Three: …Wait
 * Wait, around five minutes
