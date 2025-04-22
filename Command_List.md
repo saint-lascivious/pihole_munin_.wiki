@@ -2,17 +2,17 @@
 * List of `pihole_munin_` commands
 
 ## Basic Command List
-* Usage: `pihole_munin_ <command> [<subcommand>] [<args>]`
+* Usage: `pihole_munin_ <command> [<subcommand>]`
 
-| Command     | Description                                                          |
-|-------------|----------------------------------------------------------------------|
-| `admin`     | [Manage plugin configuration and installation.](#admin)              |
-| `autoconf`  | Auto-configuration support. (Munin)                                  |
-| `config`    | Output plugin configuration. (Munin)                                 |
-| `fetch`     | Output plugin data. (Munin)                                          |
-| `help`      | [Show detailed help information.](#help)                             |
-| `suggest`   | Munin wildcard plugin suggestion support. (Munin)                    |
-| `version`   | [Display plugin version and optionally check for updates.](#version) |
+| Command     | Description                                                            |
+|-------------|------------------------------------------------------------------------|
+| `admin`     | [Manage plugin configuration and installation.](#admin)                |
+| `autoconf`  | Auto-configuration support. (Munin)                                    |
+| `config`    | Output plugin configuration. (Munin)                                   |
+| `fetch`     | Output plugin data. (Munin)                                            |
+| `help`      | [Show detailed help information.](#help)                               |
+| `suggest`   | Munin wildcard plugin suggestion support. (Munin)                      |
+| `version`   | [Display plugin version and optionally check for updates.](#version)   |
 
 **Examples:**
 ```sh
@@ -24,23 +24,23 @@ pihole_munin_ version --skip-version-check
 ## Expanded Command List
 
 ### `admin`
-* Usage: `pihole_munin_ admin <subcommand> [<args>]`
+* Usage: `pihole_munin_ admin <subcommand>`
 
-| Command | Description                                                              |
-|---------|--------------------------------------------------------------------------|
-| `admin` | Manage plugin configuration and installation.                            |
+| Command | Description                                                                |
+|---------|----------------------------------------------------------------------------|
+| `admin` | Manage plugin configuration and installation.                              |
 
 Performs administrative plugin functions.
 
-| Subcommand             | Description                                               |
-|------------------------|-----------------------------------------------------------|
-| `add <var> <val>`      | Adds or updates a plugin configuration variable.          |
-| `remove <var>`         | Removes a variable from the plugin configuration file.    |
-| `list`                 | Displays all configured plugin variables.                 |
-| `enable`, `install`    | Install `pihole_munin_` and enable all plugins.           |
-| `disable`, `uninstall` | Disables all `pihole_munin_` plugins.                     |
-| `update`               | Updates the `pihole_munin_` script to the latest version. |
-| `help [subcmd]`        | Show help for `admin` or a specific subcommand.           |
+| Subcommand             | Description                                                 |
+|------------------------|-------------------------------------------------------------|
+| `add <var> <val>`      | Add or update a plugin configuration variable.              |
+| `remove <var>`         | Remove a variable from the plugin configuration file.       |
+| `list`                 | List all configured plugin variables.                       |
+| `enable`, `install`    | Install `pihole_munin_` and enable all plugins.             |
+| `disable`, `uninstall` | Disable all `pihole_munin_` plugins.                        |
+| `update`               | Update `pihole_munin_` to the latest version.               |
+| `help [<subcommand>]`  | Show help for the `admin` command or a specific subcommand. |
 
 **Examples:**
 ```sh
@@ -71,9 +71,9 @@ Variables should be passed without the `env.` prefix and without quotes. Spaces 
 
 Displays general or detailed help for commands and subcommands.
 
-| Subcommand | Description                                                           |
-|------------|-----------------------------------------------------------------------|
-| `help`     | Show help for `help`.                                                 |
+| Subcommand | Description                                                             |
+|------------|-------------------------------------------------------------------------|
+| `help`     | Show help for `help`.                                                   |
 
 **Examples:**
 ```sh
@@ -89,14 +89,14 @@ You can also invoke help contextually:
 ```
 
 ### `version`
-* Usage: `pihole_munin_ version [--skip-version-check]`
+* Usage: `pihole_munin_ version [<option>]`
 
 Displays the plugin version string. If not skipped, a check for a newer version will be performed using a remote DNS TXT record.
 
-| Option                 | Description                                               |
-|------------------------|-----------------------------------------------------------|
-| `--skip-version-check` | Skip remote version check.                                |
-| `help`                 | Show help for the `version` command.                      |
+| Option                 | Description                                                 |
+|------------------------|-------------------------------------------------------------|
+| `--skip-version-check` | Skip remote version check.                                  |
+| `help`                 | Show help for the `version` command.                        |
 
 **Examples:**
 ```sh
