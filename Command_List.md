@@ -6,13 +6,13 @@
 
 | Command     | Description                                                         |
 |-------------|---------------------------------------------------------------------|
-| `admin`     | [Manage plugin configuration and installation](#admin)              |
-| `autoconf`  | Auto-configuration support (Munin)                                  |
-| `config`    | Output plugin configuration (Munin)                                 |
-| `fetch`     | Output plugin data (Munin)                                          |
-| `help`      | [Show detailed help information](#help)                             |
-| `suggest`   | Munin wildcard plugin suggestion support (Munin)                    |
-| `version`   | [Display plugin version and optionally check for updates](#version) |
+| `admin`     | [Manage plugin configuration and installation.](#admin)             |
+| `autoconf`  | Auto-configuration support. (Munin)                                  |
+| `config`    | Output plugin configuration. (Munin)                                 |
+| `fetch`     | Output plugin data. (Munin)                                          |
+| `help`      | [Show detailed help information.](#help)                             |
+| `suggest`   | Munin wildcard plugin suggestion support. (Munin)                    |
+| `version`   | [Display plugin version and optionally check for updates.](#version) |
 
 **Examples:**
 ```sh
@@ -28,26 +28,29 @@ pihole_munin_ version --skip-version-check
 
 | Command | Description                                  |
 |---------|----------------------------------------------|
-| `admin` | Manage plugin configuration and installation |
+| `admin` | Manage plugin configuration and installation. |
 
 Performs administrative plugin functions.
 
 | Subcommand       | Description                                       |
 |------------------|---------------------------------------------------|
-| `add <var> <val>`| Add or update a plugin configuration variable     |
-| `remove <var>`   | Remove a variable from the configuration file     |
-| `list`           | Display all configured plugin variables           |
-| `install`        | Install and enable all `pihole_munin_` plugins    |
-| `uninstall`      | Uninstall and disable all `pihole_munin_` plugins |
-| `help [subcmd]`  | Show help for `admin` or a specific subcommand    |
+| `add <var> <val>`| Adds or updates a plugin configuration variable.  |
+| `remove <var>`   | Removes a variable from the plugin configuration file.     |
+| `list`           | Displays all configured plugin variables.           |
+| `enable`        | Install `pihole_munin_` and enable all plugins.    |
+| `disable`      | Disables all `pihole_munin_` plugins. |
+| `update` | Updates the `pihole_munin_` script to the latest version. |
+| `help [subcmd]`  | Show help for `admin` or a specific subcommand.    |
 
 **Examples:**
 ```sh
 ./pihole_munin_ admin add host 192.168.1.10
 ./pihole_munin_ admin remove host
 ./pihole_munin_ admin list
-./pihole_munin_ admin install
-./pihole_munin_ admin uninstall
+./pihole_munin_ admin enable
+./pihole_munin_ admin disable
+./pihole_munin update
+./pihole_munin_ help admin add
 ```
 
 Install or uninstall specific plugin(s):

@@ -4,7 +4,7 @@
 * Uninstall pihole_munin_
 
 ```
-./pihole_munin_ admin uninstall
+./pihole_munin_ admin disable
 ```
 [command_list]: Command_List
 Refer to the [Command List][command_list] for more detail.

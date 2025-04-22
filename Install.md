@@ -9,7 +9,7 @@ curl -sSL https://raw.githubusercontent.com/saint-lascivious/pihole_munin_/refs/
 ## Step Two: Install
 * Install pihole_munin_
 ```
-./pihole_munin_ install
+./pihole_munin_ enable
 ```
 [command_list]: Command_List
 Refer to the [Command List][command_list] for more detail.
