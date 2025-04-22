@@ -6,8 +6,8 @@ Your assistance is invaluable in helping to keep `pihole_munin_` secure.
 
 | Version | Support status |
 | --- | --- |
-| 2.xx.xx | :white_check_mark:
-| ≤ 1.xx.xx | :x: |
+| 2.1.xx | :white_check_mark:
+| ≤ 2.0.xx | :x: |
 
 ## Reporting a Vulnerability
 
