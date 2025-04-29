@@ -4,7 +4,7 @@
 Example configuration for /etc/munin/plugin-conf.d/pihole_munin_
 
 ```
-  [pihole_munin_*]
+[pihole_munin_*]
     ### AUTHENTICATION ###
 
     # The path at which Pi-hole's CLI password may be found.
@@ -12,7 +12,11 @@ Example configuration for /etc/munin/plugin-conf.d/pihole_munin_
 
     # An application specific password will take precedence over a CLI
     # password if one is found to exist.
-    #env.app_password APP_PASSWORD_HERE
+    env.app_password APP_PASSWORD_HERE
+
+    # The Pi-hole password may be used as a last resort if no other password
+    # is found to exist.
+    env.pihole_password PIHOLE_PASSWORD_HERE
 
     ### API ###
 
@@ -36,7 +40,7 @@ Example configuration for /etc/munin/plugin-conf.d/pihole_munin_
 
     # percent
     env.percent_blocked_crit 90
-    env.percent_blocked_warn 1:75
+    env.percent_blocked_warn 1:80
 
     # privacy
     env.privacy_level_crit 1:3
@@ -64,4 +68,9 @@ Example configuration for /etc/munin/plugin-conf.d/pihole_munin_
     # Pi-hole API. This variable determines the time (in seconds) before
     # cached responses are considered stale.
     env.state_ttl 120
+
+    # The session_ttl variable determines the time (in seconds) before
+    # cached session IDs are considered stale.
+    # This variable is only used if SESSION_CACHE is set to 1.
+    env.session_ttl 1200
 ```
