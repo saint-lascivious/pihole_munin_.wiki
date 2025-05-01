@@ -7,16 +7,17 @@ Example configuration for /etc/munin/plugin-conf.d/pihole_munin_
 [pihole_munin_*]
     ### AUTHENTICATION ###
 
-    # The path at which Pi-hole's CLI password may be found.
-    env.cli_password /etc/pihole/cli_pw
-
-    # An application specific password will take precedence over a CLI
-    # password if one is found to exist.
+    # A Pi-hole application password may be used to authenticate with the
+    # Pi-hole API, this password differs from the web interface password.
     env.app_password APP_PASSWORD_HERE
 
-    # The Pi-hole password may be used as a last resort if no other password
-    # is found to exist.
+    # The Pi-hole password may also, but probably shouldn't, be used.
     env.pihole_password PIHOLE_PASSWORD_HERE
+
+    # The path at which Pi-hole's CLI password may be found.
+    # If found and readable, this password will be used to authenticate with
+    # the Pi-hole API if no other password is provided.
+    env.cli_password /etc/pihole/cli_pw
 
     ### API ###
 
@@ -27,6 +28,12 @@ Example configuration for /etc/munin/plugin-conf.d/pihole_munin_
     env.api /api
 
     ### ALERTS ###
+
+    # The following variables are used to set the alert thresholds for
+    # various plugins. The format is either a single value which
+    # represents the maximum value before an alert is triggered, or a
+    # range of values separated by a colon, where an alert will be
+    # triggered if the value is outside of the specified range.
 
     # clients
     env.clients_active_crit 100
