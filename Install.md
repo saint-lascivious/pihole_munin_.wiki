@@ -2,13 +2,13 @@
 
 ## Step One: Download
 * Download pihole_munin_
-```
+```sh
 curl -sSL https://github.com/saint-lascivious/pihole_munin_/raw/master/pihole_munin_ -o pihole_munin_ && chmod +x pihole_munin_
 ```
 
 ## Step Two: Install
 * Install pihole_munin_
-```
+```sh
 ./pihole_munin_ admin enable
 ```
 [command_list]: Command_List

@@ -3,7 +3,7 @@
 ## Step One: Uninstall
 * Disable pihole_munin_ plugins
 
-```
+```sh
 ./pihole_munin_ admin disable
 ```
 
@@ -11,13 +11,13 @@
 
 If you would like to uninstall `pihole_munin_` as well as disabling all plugins, you can use `--confirm`.
 
-```
+```sh
 ./pihole_munin_ admin uninstall --confirm
 ```
 
 To see what would be uninstalled, if you wish to do so, you can use `--dry-run`.
 
-```
+```sh
 ./pihole_munin_ admin uninstall --dry-run
 ```
 
