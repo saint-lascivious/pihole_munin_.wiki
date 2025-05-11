@@ -66,15 +66,15 @@ Sensitive variables (e.g., passwords) will be masked.
 ```
 
 #### `enable`
-* Usage: `pihole_munin_ admin enable`
+* Usage: `pihole_munin_ admin enable [<option>]`
 
 | Subcommand                      | Description                                     |
 |---------------------------------|-------------------------------------------------|
 | `-e`, `-i`, `enable`, `install` | Install `pihole_munin_` and enable all plugins. |
 
-| Option            | Description                                          |
-|-------------------|------------------------------------------------------|
-| `-D`, `--dry-run` | Show what would be done, without making any changes. |
+| Option            | Description                                              |
+|-------------------|----------------------------------------------------------|
+| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
 
 **Example:**
 ```sh
@@ -90,10 +90,10 @@ Sensitive variables (e.g., passwords) will be masked.
 
 This command will remove all pihole_munin_ plugins from the Munin node and delete the plugin itself.
 
-| Option            | Description                                          |
-|-------------------|------------------------------------------------------|
-| `-C`, `--confirm` | Confirm the uninstallation of `pihole_munin_`.       |
-| `-D`, `--dry-run` | Show what would be done, without making any changes. |
+| Option            | Description                                              |
+|-------------------|----------------------------------------------------------|
+| `-C`, `--confirm` | Confirm the uninstallation of `pihole_munin_`.           |
+| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
 
 **Example:**
 ```sh
@@ -109,10 +109,10 @@ This command will remove all pihole_munin_ plugins from the Munin node and delet
 
 This command will download the latest version from the GitHub repository and replace the current script.
 
-| Option            | Description                                          |
-|-------------------|------------------------------------------------------|
-| `-C`, `--confirm` | Bypass confirmation when self-updating.              |
-| `-D`, `--dry-run` | Show what would be done, without making any changes. |
+| Option            | Description                                              |
+|-------------------|----------------------------------------------------------|
+| `-C`, `--confirm` | Bypass confirmation when self-updating.                  |
+| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
 
 **Example:**
 ```sh
@@ -136,15 +136,15 @@ Displays general or detailed help for commands and subcommands.
 ### `version`
 * Usage: `pihole_munin_ version [<option>]`
 
-| Command           | Description                         |
-|-------------------|-------------------------------------|
-| `-v`, `--version` | Displays the plugin version string. |
+| Command           | Description                        |
+|-------------------|------------------------------------|
+| `-v`, `--version` | Display the plugin version string. |
 
 If not skipped, a check for a newer version will be performed using a remote DNS TXT record located at `pihole-munin.sainternet.xyz`.
 
 | Option                       | Description                |
 |------------------------------|----------------------------|
-| `-s`, `--skip-version-check` | Skip remote version check. |
+| `-S`, `--skip-version-check` | Skip remote version check. |
 
 **Examples:**
 ```sh
