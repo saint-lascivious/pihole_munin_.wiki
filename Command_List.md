@@ -72,6 +72,10 @@ Sensitive variables (e.g., passwords) will be masked.
 |---------------------------------|-------------------------------------------------|
 | `-e`, `-i`, `enable`, `install` | Install `pihole_munin_` and enable all plugins. |
 
+| Option            | Description                                          |
+|-------------------|------------------------------------------------------|
+| `-D`, `--dry-run` | Show what would be done, without making any changes. |
+
 **Example:**
 ```sh
 ./pihole_munin_ admin enable
@@ -88,8 +92,8 @@ This command will remove all pihole_munin_ plugins from the Munin node and delet
 
 | Option            | Description                                          |
 |-------------------|------------------------------------------------------|
-| `-D`, `--dry-run` | Show what would be done, without making any changes. |
 | `-C`, `--confirm` | Confirm the uninstallation of `pihole_munin_`.       |
+| `-D`, `--dry-run` | Show what would be done, without making any changes. |
 
 **Example:**
 ```sh
@@ -105,9 +109,10 @@ This command will remove all pihole_munin_ plugins from the Munin node and delet
 
 This command will download the latest version from the GitHub repository and replace the current script.
 
-| Option            | Description                             |
-|-------------------|-----------------------------------------|
-| `-C`, `--confirm` | Bypass confirmation when self-updating. |
+| Option            | Description                                          |
+|-------------------|------------------------------------------------------|
+| `-C`, `--confirm` | Bypass confirmation when self-updating.              |
+| `-D`, `--dry-run` | Show what would be done, without making any changes. |
 
 **Example:**
 ```sh
@@ -121,7 +126,7 @@ Displays general or detailed help for commands and subcommands.
 
 | Subcommand   | Description           |
 |--------------|-----------------------|
-| `-h`, `help` | Show help for `help`. |
+| `-h`, `help` | Show detailed `help` information. |
 
 **Examples:**
 ```sh
