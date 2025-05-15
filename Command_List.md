@@ -34,7 +34,7 @@ Performs administrative plugin functions.
 | `-e`, `-i`, `enable`, `install`    | Install `pihole_munin_` and enable all plugins.    |
 | `-d`, `-u`, `disable`, `uninstall` | Disable all plugins and uninstall `pihole_munin_`. |
 | `-U`, `update`                     | Update `pihole_munin_` to the latest version.      |
-| `-p`, `password`                   | Shortcut to set the `pihole_password`.             |
+| `-p`, `password`                   | Set the `pihole_password`.                         |
 
 | Option            | Description                                              |
 |-------------------|----------------------------------------------------------|
@@ -140,9 +140,9 @@ This command will download the latest version from the GitHub repository and rep
 #### `password`
 * Usage: `pihole_munin_ admin password [<password>]`
 
-| Subcommand       | Description                            |
-|------------------|----------------------------------------|
-| `-p`, `password` | Shortcut to set the `pihole_password`. |
+| Subcommand       | Description                |
+|------------------|----------------------------|
+| `-p`, `password` | Set the `pihole_password`. |
 
 If no password is provided, you will be prompted to enter it securely.
 
