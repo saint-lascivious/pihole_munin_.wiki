@@ -11,11 +11,14 @@
 | `-h`, `help`    | [Show detailed help information.](#help)                             |
 | `suggest`       | Munin wildcard plugin suggestion support. (Munin)                    |
 | `-v`, `version` | [Display plugin version and optionally check for updates.](#version) |
+| `setpassword`   | Shortcut to set the `pihole_password`.                               |
+
+---
 
 ## Expanded Command List
 
 ### `admin`
-* Usage: `pihole_munin_ admin <subcommand>`
+* Usage: `pihole_munin_ admin <subcommand> [<option>]`
 
 | Command       | Description                                   |
 |---------------|-----------------------------------------------|
@@ -23,8 +26,23 @@
 
 Performs administrative plugin functions.
 
+| Subcommand                         | Description                                        |
+|------------------------------------|----------------------------------------------------|
+| `-A`, `add`                        | Add or update a plugin configuration variable.     |
+| `-r`, `remove`                     | Remove a variable from the plugin configuration.   |
+| `-l`, `list`                       | List all configured plugin variables.              |
+| `-e`, `-i`, `enable`, `install`    | Install `pihole_munin_` and enable all plugins.    |
+| `-d`, `-u`, `disable`, `uninstall` | Disable all plugins and uninstall `pihole_munin_`. |
+| `-U`, `update`                     | Update `pihole_munin_` to the latest version.      |
+| `-p`, `password`                   | Shortcut to set the `pihole_password`.             |
+
+| Option            | Description                                              |
+|-------------------|----------------------------------------------------------|
+| `-C`, `--confirm` | Bypass confirmation when self-updating.                  |
+| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
+
 #### `add`
-* Usage: `pihole_munin_ admin add <var> [value]`
+* Usage: `pihole_munin_ admin add <var> [<val>]`
 
 | Subcommand  | Description                                    |
 |-------------|------------------------------------------------|
@@ -119,6 +137,20 @@ This command will download the latest version from the GitHub repository and rep
 ./pihole_munin_ admin update --confirm
 ```
 
+#### `password`
+* Usage: `pihole_munin_ admin password [<password>]`
+
+| Subcommand       | Description                            |
+|------------------|----------------------------------------|
+| `-p`, `password` | Shortcut to set the `pihole_password`. |
+
+If no password is provided, you will be prompted to enter it securely.
+
+Equivalent to:
+```sh
+./pihole_munin_ admin add pihole_password [<password>]
+```
+
 ### `help`
 * Usage: `pihole_munin_ help [<command>] [<subcommand>]`
 
@@ -150,4 +182,18 @@ If not skipped, a check for a newer version will be performed using a remote DNS
 ```sh
 ./pihole_munin_ version
 ./pihole_munin_ version --skip-version-check
+```
+
+### `setpassword`
+* Usage: `pihole_munin_ setpassword [<password>]`
+
+| Command       | Description                            |
+|---------------|----------------------------------------|
+| `setpassword` | Shortcut to set the `pihole_password`. |
+
+If no password is provided, you will be prompted to enter it securely.
+
+Equivalent to:
+```sh
+./pihole_munin_ admin add pihole_password [<password>]
 ```

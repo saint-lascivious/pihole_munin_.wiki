@@ -140,7 +140,7 @@ The plugin can be configured manually, or via the command line using the admin c
 E.g.
 
 ```sh
-./pihole_munin_ admin add <var> [value]
+./pihole_munin_ admin add <var> [<val>]
 ./pihole_munin_ admin remove <var>
 ./pihole_munin_ admin list
 ```
