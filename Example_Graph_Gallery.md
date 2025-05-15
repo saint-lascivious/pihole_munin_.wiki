@@ -7,12 +7,16 @@
 
 This plugin shows Pi-hole®'s cache.
 
+--
+
 ## cache_by_type
 ![alt text][cache_by_type]
 
 [cache_by_type]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_cache_by_type-day.png "This plugin shows Pi-hole®'s cache by type."
 
 This plugin shows Pi-hole®'s cache by type.
+
+--
 
 ## clients
 ![alt text][clients]
@@ -21,12 +25,16 @@ This plugin shows Pi-hole®'s cache by type.
 
 This plugin shows clients seen by Pi-hole®.
 
+--
+
 ## dnsmasq
 ![alt text][dnsmasq]
 
 [dnsmasq]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_dnsmasq-day.png "This plugin shows various Pi-hole® FTLDNS dnsmasq statistics."
 
 This plugin shows various Pi-hole® FTLDNS dnsmasq statistics.
+
+--
 
 ## domains
 ![alt text][domains]
@@ -35,12 +43,16 @@ This plugin shows various Pi-hole® FTLDNS dnsmasq statistics.
 
 This plugin shows the number of domains being blocked by Pi-hole®.
 
+--
+
 ## gravity
 ![alt text][gravity]
 
 [gravity]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_gravity-day.png "This plugin shows various Pi-hole® gravity database statistics."
 
 This plugin shows various Pi-hole® gravity database statistics.
+
+--
 
 ## percent
 ![alt text][percent]
@@ -49,12 +61,16 @@ This plugin shows various Pi-hole® gravity database statistics.
 
 This plugin shows Pi-hole®'s blocked query percentage.
 
+--
+
 ## privacy
 ![alt text][privacy]
 
 [privacy]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_privacy-day.png "This plugin shows Pi-hole®'s privacy level."
 
 This plugin shows Pi-hole®'s [privacy level](https://docs.pi-hole.net/ftldns/privacylevels/).
+
+--
 
 ## queries
 ![alt text][queries]
@@ -63,12 +79,16 @@ This plugin shows Pi-hole®'s [privacy level](https://docs.pi-hole.net/ftldns/pr
 
 This plugin shows Pi-hole® queries.
 
+--
+
 ## queries_by_status
 ![alt text][queries_by_status]
 
 [queries_by_status]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_queries_by_status-day.png "This plugin shows Pi-hole® queries by status."
 
 This plugin shows Pi-hole® queries by status.
+
+--
 
 ## queries_by_type
 ![alt text][queries_by_type]
@@ -77,6 +97,8 @@ This plugin shows Pi-hole® queries by status.
 
 This plugin shows Pi-hole® queries by record type.
 
+--
+
 ## replies
 ![alt text][replies]
 
@@ -84,12 +106,16 @@ This plugin shows Pi-hole® queries by record type.
 
 This plugin shows Pi-hole® replies.
 
+--
+
 ## replies_by_type
 ![alt text][replies_by_type]
 
 [replies_by_type]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_replies_by_type-day.png "This plugin shows Pi-hole® replies by record type."
 
 This plugin shows Pi-hole® replies by record type.
+
+--
 
 ## status
 ![alt text][status]

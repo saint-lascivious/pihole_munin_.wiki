@@ -24,7 +24,7 @@
 Performs administrative plugin functions.
 
 #### `add`
-* Usage: `pihole_munin_ admin add <var> <value>`
+* Usage: `pihole_munin_ admin add <var> [value]`
 
 | Subcommand  | Description                                    |
 |-------------|------------------------------------------------|

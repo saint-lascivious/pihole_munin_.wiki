@@ -6,9 +6,13 @@ Hi there! We're thrilled that you'd like to contribute to this project. Your hel
 
 Please note that this project is released with a [Contributor Code of Conduct][code-of-conduct]. By participating in this project you agree to abide by its terms.
 
+---
+
 ## Issues
 
 If you have suggestions for how this project could be improved, or want to report a bug, open an issue! We'd love all and any contributions. If you have questions, too, we'd love to hear them.
+
+---
 
 ## Submitting a PR
 
@@ -27,6 +31,8 @@ Here are a few things you can do that will increase the likelihood of your pull 
 - Keep your changes as focused as possible. If there are multiple changes you would like to make that are not dependent upon each other, consider submitting them as separate pull requests.
 
 Work in Progress pull requests are also welcome to get feedback early on, or if there is something blocked you.
+
+---
 
 ## Resources
 

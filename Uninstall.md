@@ -24,6 +24,8 @@ To see what would be uninstalled, if you wish to do so, you can use `--dry-run`.
 [command_list]: Command_List
 Refer to the [Command List][command_list] for more detail.
 
+---
+
 ## Step Two: …
 * …There isn't one
 
