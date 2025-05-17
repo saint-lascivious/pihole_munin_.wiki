@@ -21,6 +21,7 @@ Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
     # the Pi-hole API if no other password is provided.
     env.cli_password /etc/pihole/cli_pw
 
+
     ### API ###
 
     # These variables are used to construct the base of the API URL.
@@ -29,122 +30,6 @@ Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
     env.port 80
     env.api /api
 
-    ### GRAPHING ###
-
-    # The following variables are used to set the graphing options.
-
-    #### GRAPH TITLE ####
-
-    # The graph_title_* values determine the title of the graph in
-    # Munin's interface.
-
-    # These values are used to override the default graph titles.
-
-    # The default graph titles are:
-    #   cache: Pi-hole cache
-    #   cache_by_type: Pi-hole cache by type
-    #   clients: Pi-hole clients
-    #   dnsmasq: Pi-hole dnsmasq
-    #   domains: Pi-hole domains being blocked
-    #   gravity: Pi-hole gravity database
-    #   percent: Pi-hole percent blocked
-    #   privacy: Pi-hole privacy level
-    #   queries: Pi-hole queries
-    #   queries_by_status: Pi-hole queries by status
-    #   queries_by_type: Pi-hole queries by type
-    #   replies: Pi-hole replies
-    #   replies_by_type: Pi-hole replies by type
-    #   status: Pi-hole status
-
-    # The default graph titles may be overridden by setting the
-    # graph_title_<plugin> variable to the desired title.
-
-    #### GRAPH ARGS ####
-
-    # The graph_args_* values determine the arguments passed to
-    # Munin's graphing engine.
-
-    # These values are used to override the default graph arguments.
-
-    # The default graph arguments are:
-    #   cache: --lower-limit 0 --units-exponent 0
-    #   cache_by_type: --lower-limit 0 --units-exponent 0
-    #   clients: --lower-limit 0 --units-exponent 0
-    #   dnsmasq: --lower-limit 0 --units-exponent 0
-    #   domains: --lower-limit 0 --units-exponent 0
-    #   gravity: --lower-limit 0 --units-exponent 0
-    #   percent: --upper-limit 100 --lower-limit 0 --rigid --slope-mode --units-exponent 0
-    #   privacy: --upper-limit 3 --lower-limit 0 --rigid --units-exponent 0
-    #   queries: --lower-limit 0 --units-exponent 0
-    #   queries_by_status: --lower-limit 0 --units-exponent 0
-    #   queries_by_type: --lower-limit 0 --units-exponent 0
-    #   replies: --lower-limit 0 --units-exponent 0
-    #   replies_by_type: --lower-limit 0 --units-exponent 0
-    #   status: --lower-limit 0 --upper-limit 1 --rigid --units-exponent 0
-
-    # The default graph arguments may be overridden by setting the
-    # graph_args_<plugin> variable to the desired arguments.
-
-    #### GRAPH INFO ####
-
-    # The graph_info_* values determine the information displayed
-    # in the graph's tooltip in Munin's interface.
-
-    # These values are used to override the default graph information.
-
-    # The default graph information is:
-    #   cache: This graph shows Pi-hole's cache
-    #   cache_by_type: This graph shows Pi-hole's cached records by type
-    #   clients: This graph shows Pi-hole's active and total clients
-    #   dnsmasq: This graph shows various Pi-hole dnsmasq statistics
-    #   domains: This graph shows Pi-hole's domains being blocked
-    #   gravity: This graph shows Pi-hole's gravity database statistics
-    #   percent: This graph shows Pi-hole's percent blocked query percentage
-    #   privacy: This graph shows Pi-hole's privacy level
-    #   queries: This graph shows Pi-hole's queries
-    #   queries_by_status: This graph shows Pi-hole's queries by status
-    #   queries_by_type: This graph shows Pi-hole's queries by record type
-    #   replies: This graph shows Pi-hole's replies
-    #   replies_by_type: This graph shows Pi-hole's replies by record type
-    #   status: This graph shows Pi-hole's blocking status
-
-    # The default graph information may be overridden by setting the
-    # graph_info_<plugin> variable to the desired information.
-
-    #### GRAPH VLABEL ####
-
-    # The graph_vlabel_* values determine the vertical label of the
-    # graph in Munin's interface.
-
-    # These values are used to override the default graph vertical labels.
-
-    # The default graph vertical labels are:
-    #   cache: cached records
-    #   cache_by_type: cached records
-    #   clients: clients
-    #   dnsmasq: count
-    #   domains: domains being blocked
-    #   gravity: count
-    #   percent: percent blocked
-    #   privacy: show all / 1 / 2 / anonymous
-    #   queries: queries
-    #   queries_by_status: queries
-    #   queries_by_type: queries
-    #   replies: replies
-    #   replies_by_type: replies
-    #   status: unknown / disabled / enabled
-
-    # The default graph vertical labels may be overridden by setting
-    # the graph_vlabel_<plugin> variable to the desired label.
-
-    #### GRAPH CATEGORY ####
-
-    # The graph_category value determines the category in which the
-    # pihole_munin_* graphs appear in Munin's interface.
-    env.graph_category dns
-
-    # The graph category may be overridden by setting the
-    # graph_category_<plugin> variable to the desired category.
 
     ### ALERTS ###
 
@@ -176,8 +61,8 @@ Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
     env.clients_total_warn 100
 
     # domains
-    env.domains_being_blocked_crit 1:5000000
-    env.domains_being_blocked_warn 0:2500000
+    env.domains_domains_being_blocked_crit 1:5000000
+    env.domains_domains_being_blocked_warn 0:2500000
 
     # percent
     env.percent_percent_blocked_crit 90
@@ -195,7 +80,165 @@ Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
     env.status_blocking_status_crit 0:1
     env.status_blocking_status_warn 1:1
 
-    #### COLOURS ####
+
+    ### GRAPHS ###
+
+    # The following variables are used to set the graphing options.
+
+    #### GRAPH TITLE ####
+
+    # The graph_title_* values determine the title of the graph in
+    # Munin's interface.
+
+    # These values are used to override the default graph titles.
+
+    # The default graph titles are:
+    #   cache: Pi-hole cache
+    #   cache_by_type: Pi-hole cache by type
+    #   clients: Pi-hole clients
+    #   dnsmasq: Pi-hole dnsmasq
+    #   domains: Pi-hole domains being blocked
+    #   gravity: Pi-hole gravity database
+    #   percent: Pi-hole percent blocked
+    #   privacy: Pi-hole privacy level
+    #   queries: Pi-hole queries
+    #   queries_by_status: Pi-hole queries by status
+    #   queries_by_type: Pi-hole queries by type
+    #   replies: Pi-hole replies
+    #   replies_by_type: Pi-hole replies by type
+    #   status: Pi-hole status
+
+    # The default graph titles may be overridden by setting the
+    # graph_title_<plugin> variable to the desired title.
+
+
+    #### GRAPH ARGS ####
+
+    # The graph_args_* values determine the arguments passed to
+    # Munin's graphing engine.
+
+    # These values are used to override the default graph arguments.
+
+    # The default graph arguments are:
+    #   cache: --lower-limit 0 --units-exponent 0
+    #   cache_by_type: --lower-limit 0 --units-exponent 0
+    #   clients: --lower-limit 0 --units-exponent 0
+    #   dnsmasq: --lower-limit 0 --units-exponent 0
+    #   domains: --lower-limit 0 --units-exponent 0
+    #   gravity: --lower-limit 0 --units-exponent 0
+    #   percent: --upper-limit 100 --lower-limit 0 --rigid --slope-mode --units-exponent 0
+    #   privacy: --upper-limit 3 --lower-limit 0 --rigid --units-exponent 0
+    #   queries: --lower-limit 0 --units-exponent 0
+    #   queries_by_status: --lower-limit 0 --units-exponent 0
+    #   queries_by_type: --lower-limit 0 --units-exponent 0
+    #   replies: --lower-limit 0 --units-exponent 0
+    #   replies_by_type: --lower-limit 0 --units-exponent 0
+    #   status: --lower-limit 0 --upper-limit 1 --rigid --units-exponent 0
+
+    # The default graph arguments may be overridden by setting the
+    # graph_args_<plugin> variable to the desired arguments.
+
+
+    #### GRAPH INFO ####
+
+    # The graph_info_* values determine the information displayed
+    # in the graph's tooltip in Munin's interface.
+
+    # These values are used to override the default graph information.
+
+    # The default graph information is:
+    #   cache: This graph shows Pi-hole's cache
+    #   cache_by_type: This graph shows Pi-hole's cached records by type
+    #   clients: This graph shows Pi-hole's active and total clients
+    #   dnsmasq: This graph shows various Pi-hole dnsmasq statistics
+    #   domains: This graph shows Pi-hole's domains being blocked
+    #   gravity: This graph shows Pi-hole's gravity database statistics
+    #   percent: This graph shows Pi-hole's percent blocked query percentage
+    #   privacy: This graph shows Pi-hole's privacy level
+    #   queries: This graph shows Pi-hole's queries
+    #   queries_by_status: This graph shows Pi-hole's queries by status
+    #   queries_by_type: This graph shows Pi-hole's queries by record type
+    #   replies: This graph shows Pi-hole's replies
+    #   replies_by_type: This graph shows Pi-hole's replies by record type
+    #   status: This graph shows Pi-hole's blocking status
+
+    # The default graph information may be overridden by setting the
+    # graph_info_<plugin> variable to the desired information.
+
+
+    #### GRAPH VLABEL ####
+
+    # The graph_vlabel_* values determine the vertical label of the
+    # graph in Munin's interface.
+
+    # These values are used to override the default graph vertical labels.
+
+    # The default graph vertical labels are:
+    #   cache: cached records
+    #   cache_by_type: cached records
+    #   clients: clients
+    #   dnsmasq: count
+    #   domains: domains being blocked
+    #   gravity: count
+    #   percent: percent blocked
+    #   privacy: show all / 1 / 2 / anonymous
+    #   queries: queries
+    #   queries_by_status: queries
+    #   queries_by_type: queries
+    #   replies: replies
+    #   replies_by_type: replies
+    #   status: unknown / disabled / enabled
+
+    # The default graph vertical labels may be overridden by setting
+    # the graph_vlabel_<plugin> variable to the desired label.
+
+
+    #### GRAPH CATEGORY ####
+
+    # The graph_category value determines the category in which the
+    # pihole_munin_* graphs appear in Munin's interface.
+    env.graph_category dns
+
+    # The graph category may be overridden by setting the
+    # graph_category_<plugin> variable to the desired category.
+
+
+    #### GRAPH WIDTH ####
+
+    # The graph_width value determines the width of the graph in
+    # Munin's interface.
+    env.graph_width 400
+
+    # The graph width may be overridden by setting the
+    # graph_width_<plugin> variable to the desired width.
+
+
+    #### GRAPH HEIGHT ####
+
+    # The graph_height value determines the height of the graph in
+    # Munin's interface.
+    env.graph_height 200
+
+    # The graph height may be overridden by setting the
+    # graph_height_<plugin> variable to the desired height.
+
+
+    #### SCALING ####
+
+    # The graph_scale value determines whether the graph is
+    # scaled to fit the data in Munin's interface.
+    env.graph_scale no
+
+    # The graph scale may be overridden by setting the
+    # graph_scale_<plugin> variable to the desired value (yes/no).
+
+
+    ### FIELDS ###
+
+    # The following variables determine how graphed fields are displayed
+    # in Munin's interface.
+
+    #### COLOUR ####
 
     # The following variables are used to set the colour of
     # graphed fields.
@@ -211,7 +254,46 @@ Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
     # with or without a leading hash (#) character.
     # E.g. #FF0000, 00FF00, 0000FF, #F00, F0F, 0F0, 0F00FF, etc.
 
+
+    #### TYPE ####
+
+    # The following variables are used to set the type of
+    # graphed fields.
+
+    # The format for the keys is:
+    #   env.<plugin>_<key>_type
+
+    # The plugin is the name of the plugin, e.g. cache, clients, etc.
+
+    # The key is the name of the metric, e.g. evicted, active, etc.
+
+    # The format for the values is the type of graph to be used.
+
+    # The default type is GAUGE, but other types may be used.
+    # E.g. GAUGE, DERIVE, COUNTER, ABSOLUTE, etc.
+
+
+    #### DRAW ####
+
+    # The following variables are used to set the style of
+    # graphed fields.
+
+    # The format for the keys is:
+    #   env.<plugin>_<key>_draw
+
+    # The plugin is the name of the plugin, e.g. cache, clients, etc.
+
+    # The key is the name of the metric, e.g. evicted, active, etc.
+
+    # The format for the values is the draw style to be used.
+
+    # The default draw style is LINE1, but other styles may be used.
+    # E.g. LINE1, LINE2, AREA, STACK, etc.
+
+
     ### MISCELLANEOUS ###
+
+    #### USER AND GROUP ####
 
     # The user these plugins should run as.
     # The pihole user has access to the CLI password by default.
@@ -220,6 +302,9 @@ Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
     # The group these plugins should run as.
     # The pihole group has access to the CLI password by default.
     group pihole
+
+
+    #### STATEFULNESS ####
 
     # API responses are cached to reduce the number of requests made to the
     # Pi-hole API. This variable determines the time (in seconds) before
