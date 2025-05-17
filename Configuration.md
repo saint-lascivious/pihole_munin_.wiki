@@ -195,6 +195,22 @@ Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
     env.status_blocking_status_crit 0:1
     env.status_blocking_status_warn 1:1
 
+    #### COLOURS ####
+
+    # The following variables are used to set the colour of
+    # graphed fields.
+
+    # The format for the keys is:
+    #   env.<plugin>_<key>_colour
+
+    # The plugin is the name of the plugin, e.g. cache, clients, etc.
+
+    # The key is the name of the metric, e.g. evicted, active, etc.
+
+    # The format for the values is three or six hexadecimal digits
+    # with or without a leading hash (#) character.
+    # E.g. #FF0000, 00FF00, 0000FF, #F00, F0F, 0F0, 0F00FF, etc.
+
     ### MISCELLANEOUS ###
 
     # The user these plugins should run as.
