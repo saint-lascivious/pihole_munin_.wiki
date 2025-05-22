@@ -6,7 +6,7 @@
 curl -sSL https://github.com/saint-lascivious/pihole_munin_/raw/master/pihole_munin_ -o pihole_munin_ && chmod +x pihole_munin_
 ```
 
---
+---
 
 ## Step Two: Install
 * Install pihole_munin_
@@ -49,7 +49,7 @@ and then,
 sudo systemctl restart munin-node.service
 ```
 
---
+---
 
 ## Step Three: …Wait
 * Wait, around five minutes

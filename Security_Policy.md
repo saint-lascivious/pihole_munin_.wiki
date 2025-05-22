@@ -9,7 +9,7 @@ Your assistance is invaluable in helping to keep `pihole_munin_` secure.
 | 5.1.xx    | :white_check_mark: |
 | ≤ 4.xx.xx | :x:                |
 
---
+---
 
 ## Reporting a Vulnerability
 

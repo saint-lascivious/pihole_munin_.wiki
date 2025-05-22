@@ -7,7 +7,7 @@
 
 This plugin shows Pi-hole®'s cache.
 
---
+---
 
 ## cache_by_type
 ![alt text][cache_by_type]
@@ -16,7 +16,7 @@ This plugin shows Pi-hole®'s cache.
 
 This plugin shows Pi-hole®'s cache by type.
 
---
+---
 
 ## clients
 ![alt text][clients]
@@ -25,7 +25,7 @@ This plugin shows Pi-hole®'s cache by type.
 
 This plugin shows clients seen by Pi-hole®.
 
---
+---
 
 ## dnsmasq
 ![alt text][dnsmasq]
@@ -34,7 +34,7 @@ This plugin shows clients seen by Pi-hole®.
 
 This plugin shows various Pi-hole® FTLDNS dnsmasq statistics.
 
---
+---
 
 ## domains
 ![alt text][domains]
@@ -43,7 +43,7 @@ This plugin shows various Pi-hole® FTLDNS dnsmasq statistics.
 
 This plugin shows the number of domains being blocked by Pi-hole®.
 
---
+---
 
 ## gravity
 ![alt text][gravity]
@@ -52,7 +52,7 @@ This plugin shows the number of domains being blocked by Pi-hole®.
 
 This plugin shows various Pi-hole® gravity database statistics.
 
---
+---
 
 ## percent
 ![alt text][percent]
@@ -61,7 +61,7 @@ This plugin shows various Pi-hole® gravity database statistics.
 
 This plugin shows Pi-hole®'s blocked query percentage.
 
---
+---
 
 ## privacy
 ![alt text][privacy]
@@ -70,7 +70,7 @@ This plugin shows Pi-hole®'s blocked query percentage.
 
 This plugin shows Pi-hole®'s [privacy level](https://docs.pi-hole.net/ftldns/privacylevels/).
 
---
+---
 
 ## queries
 ![alt text][queries]
@@ -79,7 +79,7 @@ This plugin shows Pi-hole®'s [privacy level](https://docs.pi-hole.net/ftldns/pr
 
 This plugin shows Pi-hole® queries.
 
---
+---
 
 ## queries_by_status
 ![alt text][queries_by_status]
@@ -88,7 +88,7 @@ This plugin shows Pi-hole® queries.
 
 This plugin shows Pi-hole® queries by status.
 
---
+---
 
 ## queries_by_type
 ![alt text][queries_by_type]
@@ -97,7 +97,7 @@ This plugin shows Pi-hole® queries by status.
 
 This plugin shows Pi-hole® queries by record type.
 
---
+---
 
 ## replies
 ![alt text][replies]
@@ -106,7 +106,7 @@ This plugin shows Pi-hole® queries by record type.
 
 This plugin shows Pi-hole® replies.
 
---
+---
 
 ## replies_by_type
 ![alt text][replies_by_type]
@@ -115,7 +115,7 @@ This plugin shows Pi-hole® replies.
 
 This plugin shows Pi-hole® replies by record type.
 
---
+---
 
 ## status
 ![alt text][status]
