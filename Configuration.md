@@ -4,331 +4,379 @@
 Example configuration for `/etc/munin/plugin-conf.d/pihole_munin_`
 
 ```sh
-[pihole_munin_*]
-    ### AUTHENTICATION ###
+  [pihole_munin_*]
+      ### AUTHENTICATION ###
 
-    # A Pi-hole application password may be used to authenticate with the
-    # Pi-hole API, this password differs from the web interface password.
-    # Example:
-    #   env.app_password APP_PASSWORD_HERE
+      #### APPLICATION PASSWORD ####
 
-    # The Pi-hole password may also, but probably shouldn't, be used.
-    # Example:
-    #   env.pihole_password PIHOLE_PASSWORD_HERE
+      # A Pi-hole application password may be used to authenticate with the
+      # Pi-hole API, this password differs from the web interface password.
+      # Example:
+      #   env.app_password APP_PASSWORD_HERE
 
-    # The path at which Pi-hole's CLI password may be found.
-    # If found and readable, this password will be used to authenticate with
-    # the Pi-hole API if no other password is provided.
-    env.cli_password /etc/pihole/cli_pw
+      #### PI-HOLE PASSWORD ####
 
+      # The Pi-hole password may also, but probably shouldn't, be used.
+      # Example:
+      #   env.pihole_password PIHOLE_PASSWORD_HERE
 
-    ### API ###
+      #### CLI PASSWORD ####
 
-    # These variables are used to construct the base of the API URL.
-    env.proto http
-    env.host 127.0.0.1
-    env.port 80
-    env.api /api
+      # The path at which Pi-hole's CLI password may be found.
+      # If found and readable, this password will be used to authenticate with
+      # the Pi-hole API if no other password is provided.
+      env.cli_password /etc/pihole/cli_pw
 
+      ### API ###
 
-    ### ALERTS ###
+      # These variables are used to construct the base of the API URL.
+      env.proto http
+      env.host 127.0.0.1
+      env.port 80
+      env.api /api
 
-    # The following variables are used to set the alert thresholds for
-    # various plugins.
+      ### ALERTS ###
 
-    # The format for the keys is:
-    #   env.<plugin>_<key>_<alert_type>
+      # The following variables are used to set the alert thresholds for
+      # various plugins.
 
-    # The plugin is the name of the plugin, e.g. cache, clients, etc.
+      # The format for the variables is:
+      #   env.<plugin>_<key>_<alert_type>
 
-    # The key is the name of the metric, e.g. evicted, active, etc.
+      # The plugin is the name of the plugin, e.g. cache, clients, etc.
 
-    # The alert_type is either crit or warn, for critical and warning alerts
-    # respectively.
+      # The key is the name of the metric, e.g. evicted, active, etc.
+
+      # The alert_type is either crit or warn, for critical and warning alerts
+      # respectively.
     
-    # The format for values is either a single value which represents the
-    # maximum value before an alert is triggered, or a range of values 
-    # separated by a colon, where an alert will be triggered if the value
-    # is outside of the specified range.
-
-    # Only individual default values are provided here, the rest are left
-    # to the user to configure if desired.
-
-    # clients
-    env.clients_active_crit 100
-    env.clients_active_warn 1:50
-    env.clients_total_crit 0:200
-    env.clients_total_warn 100
-
-    # domains
-    env.domains_domains_being_blocked_crit 1:5000000
-    env.domains_domains_being_blocked_warn 0:2500000
-
-    # percent
-    env.percent_percent_blocked_crit 90
-    env.percent_percent_blocked_warn 1:80
-
-    # privacy
-    env.privacy_privacy_level_crit 1:3
-    env.privacy_privacy_level_warn 3:3
-
-    # queries
-    env.queries_unique_domains_crit 1:20000
-    env.queries_unique_domains_warn 0:10000
-
-    # status
-    env.status_blocking_status_crit 0:1
-    env.status_blocking_status_warn 1:1
-
-
-    ### GRAPHS ###
-
-    # The following variables are used to set the graphing options.
-
-    #### GRAPH ####
-
-    # The graph value determines wheter graphs are drawn or not.
-    env.graph yes
-
-    # The graph value may be overridden on a per-plugin basis by setting the
-    # graph_<plugin> variable to the desired value (yes/no).
-
-
-    #### GRAPH TITLE ####
-
-    # The graph_title_* values determine the title of the graph in Munin's
-    # interface.
-
-    # The default graph titles are:
-    #   cache: Pi-hole cache
-    #   cache_by_type: Pi-hole cache by type
-    #   clients: Pi-hole clients
-    #   dnsmasq: Pi-hole dnsmasq
-    #   domains: Pi-hole domains being blocked
-    #   gravity: Pi-hole gravity database
-    #   percent: Pi-hole percent blocked
-    #   privacy: Pi-hole privacy level
-    #   queries: Pi-hole queries
-    #   queries_by_status: Pi-hole queries by status
-    #   queries_by_type: Pi-hole queries by type
-    #   replies: Pi-hole replies
-    #   replies_by_type: Pi-hole replies by type
-    #   status: Pi-hole status
-
-    # The default graph titles may be overridden by setting the
-    # graph_title_<plugin> variable to the desired title.
-
-
-    #### GRAPH ARGS ####
-
-    # The graph_args value determines the arguments passed to Munin's
-    # graphing engine.
-    env.graph_args --lower-limit 0 --units-exponent 0
-
-    # The default graph arguments are:
-    #   cache: --lower-limit 0 --units-exponent 0
-    #   cache_by_type: --lower-limit 0 --units-exponent 0
-    #   clients: --lower-limit 0 --units-exponent 0
-    #   dnsmasq: --lower-limit 0 --units-exponent 0
-    #   domains: --lower-limit 0 --units-exponent 0
-    #   gravity: --lower-limit 0 --units-exponent 0
-    #   percent: --upper-limit 100 --lower-limit 0 --rigid \
-    #   --slope-mode --units-exponent 0
-    #   privacy: --upper-limit 3 --lower-limit 0 --rigid \
-    #   --units-exponent 0
-    #   queries: --lower-limit 0 --units-exponent 0
-    #   queries_by_status: --lower-limit 0 --units-exponent 0
-    #   queries_by_type: --lower-limit 0 --units-exponent 0
-    #   replies: --lower-limit 0 --units-exponent 0
-    #   replies_by_type: --lower-limit 0 --units-exponent 0
-    #   status: --lower-limit 0 --upper-limit 1 --rigid \
-    #   --units-exponent 0
-
-    # The default graph arguments may be overridden by setting the
-    # graph_args_<plugin> variable to the desired arguments.
-
-
-    #### GRAPH INFO ####
-
-    # The graph_info_* values determine the information displayed in the
-    # graph's tooltip in Munin's interface.
-
-    # The default graph information is:
-    #   cache: This graph shows Pi-hole's cache
-    #   cache_by_type: This graph shows Pi-hole's cached records by type
-    #   clients: This graph shows Pi-hole's active and total clients
-    #   dnsmasq: This graph shows various Pi-hole dnsmasq statistics
-    #   domains: This graph shows Pi-hole's domains being blocked
-    #   gravity: This graph shows Pi-hole's gravity database statistics
-    #   percent: This graph shows Pi-hole's percent blocked query percentage
-    #   privacy: This graph shows Pi-hole's privacy level
-    #   queries: This graph shows Pi-hole's queries
-    #   queries_by_status: This graph shows Pi-hole's queries by status
-    #   queries_by_type: This graph shows Pi-hole's queries by record type
-    #   replies: This graph shows Pi-hole's replies
-    #   replies_by_type: This graph shows Pi-hole's replies by record type
-    #   status: This graph shows Pi-hole's blocking status
-
-    # The default graph information may be overidden by setting the
-    # graph_info_<plugin> variable to the desired information.
-
-
-    #### GRAPH VLABEL ####
-
-    # The graph_vlabel_* values determine the vertical label of the graph
-    # in Munin's interface.
-
-    # The default graph vertical labels are:
-    #   cache: cached records
-    #   cache_by_type: cached records
-    #   clients: clients
-    #   dnsmasq: count
-    #   domains: domains being blocked
-    #   gravity: count
-    #   percent: percent blocked
-    #   privacy: show all / 1 / 2 / anonymous
-    #   queries: queries
-    #   queries_by_status: queries
-    #   queries_by_type: queries
-    #   replies: replies
-    #   replies_by_type: replies
-    #   status: unknown / disabled / enabled
-
-    # The default graph vertical labels may be overridden by setting the
-    # graph_vlabel_<plugin> variable to the desired label.
-
-
-    #### GRAPH CATEGORY ####
-
-    # The graph_category value determines the category in which the
-    # pihole_munin_* graphs appear in Munin's interface when drawn.
-    env.graph_category dns
-
-    # The default graph category may be overridden on a per-plugin basis
-    # by setting the graph_category_<plugin> variable to the desired
-    # category.
-
-
-    #### GRAPH WIDTH ####
-
-    # The graph_width value determines the width of the graph in Munin's
-    # interface.
-    env.graph_width 400
-
-    # The graph width may be overridden on a per-plugin basis by setting the
-    # graph_width_<plugin> variable to the desired width.
-
-
-    #### GRAPH HEIGHT ####
-
-    # The graph_height value determines the height of the graph in Munin's
-    # interface.
-    env.graph_height 200
-
-    # The graph height may be overridden on a per-plugin basis by setting the
-    # graph_height_<plugin> variable to the desired height.
-
-
-    #### GRAPH SCALE ####
-
-    # The graph_scale value determines whether the graph is scaled to fit the
-    # data in Munin's interface.
-    env.graph_scale no
-
-    # The graph scaling may be overridden on a per-plugin basis by setting
-    # the graph_scale_<plugin> variable to the desired value (yes/no).
-
-
-    ### FIELDS ###
-
-    # The following variables determine how graphed fields are displayed in
-    # Munin's interface.
-
-    #### FIELDNAME COLOUR ####
-
-    # The following variables are used to set the colour of graphed fields.
-
-    # The format for the keys is:
-    #   env.<plugin>_<key>_colour
-
-    # The plugin is the name of the plugin, e.g. cache, clients, etc.
-
-    # The key is the name of the metric, e.g. evicted, active, etc.
-
-    # The format for the values is three or six hexadecimal digits
-    # with or without a leading hash (#) character.
-    # E.g. #FF0000, 00FF00, 0000FF, #F00, F0F, 0F0, 0F00FF, etc.
-
-
-    #### FIELDNAME GRAPH ####
-
-    # The following variables determine whether a field is graphed or not.
-
-    # The format for the keys is:
-    #   env.<plugin>_<key>_graph
-
-    # The format for the values is either yes or no.
-
-
-    #### FIELDNAME TYPE ####
-
-    # The following variables are used to set the type of
-    # graphed fields.
-
-    # The format for the keys is:
-    #   env.<plugin>_<key>_type
-
-    # The format for the values is the type of graph to be used.
-
-    # The default type is GAUGE, but other types may be used.
-    # E.g. GAUGE, DERIVE, COUNTER, ABSOLUTE, etc.
-
-
-    #### FIELDNAME DRAW ####
-
-    # The following variables are used to set the style of
-    # graphed fields.
-
-    # The format for the keys is:
-    #   env.<plugin>_<key>_draw
-
-    # The format for the values is the draw style to be used.
-
-    # The default draw style is LINE1, but other styles may be used.
-    # E.g. LINE1, LINE2, AREA, STACK, etc.
-
-
-    ### MISCELLANEOUS ###
-
-    #### USER AND GROUP ####
-
-    # The user these plugins should run as.
-    # The pihole user has access to the CLI password by default.
-    user pihole
-
-    # The group these plugins should run as.
-    # The pihole group has access to the CLI password by default.
-    group pihole
-
-
-    #### STATEFULNESS ####
-
-    # API responses are cached to reduce the number of requests made to the
-    # Pi-hole API. This variable determines the time (in seconds) before
-    # cached responses are considered stale.
-    env.state_ttl 120
-
-    # The *_state_ttl variables can be used to override the default state_ttl
-    # value on a per-plugin basis.
-
-    # The default state ttl may be overridden by setting the
-    # <plugin>_state_ttl variable to the desired value.
-
-    # The session_ttl variable determines the time (in seconds) before cached
-    # session IDs are considered stale.
-
-    # This variable is only used if SESSION_CACHE is set to 1.
-    env.session_ttl 300
+      # The format for values is either a single value which represents the
+      # maximum value before an alert is triggered, or a range of values 
+      # separated by a colon, where an alert will be triggered if the value
+      # is outside of the specified range.
+
+      # Only individual default values are provided here, the rest are left
+      # to the user to configure if desired.
+
+      # clients
+      env.clients_active_crit 100
+      env.clients_active_warn 1:50
+      env.clients_total_crit 0:200
+      env.clients_total_warn 100
+
+      # domains
+      env.domains_domains_being_blocked_crit 1:10000000
+      env.domains_domains_being_blocked_warn 0:5000000
+
+      # percent
+      env.percent_percent_blocked_crit 90
+      env.percent_percent_blocked_warn 1:75
+
+      # privacy
+      env.privacy_privacy_level_crit 1:3
+      env.privacy_privacy_level_warn 3:3
+
+      # queries
+      env.queries_unique_domains_crit 1:20000
+      env.queries_unique_domains_warn 0:10000
+
+      # status
+      env.status_blocking_status_crit 0:1
+      env.status_blocking_status_warn 1:1
+
+      ### GRAPHS ###
+
+      # The following variables are used to set the graphing options.
+
+      #### GRAPH ####
+
+      # The graph value determines wheter graphs are drawn or not.
+      env.graph yes
+
+      # The graph value may be overridden on a per-plugin basis by setting the
+      # graph_<plugin> variable to the desired value (yes/no).
+
+      #### GRAPH_ARGS ####
+
+      # The graph_args value determines the arguments passed to Munin's
+      # graphing engine.
+      env.graph_args --lower-limit 0 --units-exponent 0
+
+      # The default graph arguments are:
+      #   cache: --lower-limit 0 --units-exponent 0
+      #   cache_by_type: --lower-limit 0 --units-exponent 0
+      #   clients: --lower-limit 0 --units-exponent 0
+      #   dnsmasq: --lower-limit 0 --units-exponent 0
+      #   domains: --lower-limit 0 --units-exponent 0
+      #   gravity: --lower-limit 0 --units-exponent 0
+      #   percent: --upper-limit 100 --lower-limit 0 --rigid \
+      #   --slope-mode --units-exponent 0
+      #   privacy: --upper-limit 3 --lower-limit 0 --rigid \
+      #   --units-exponent 0
+      #   queries: --lower-limit 0 --units-exponent 0
+      #   queries_by_status: --lower-limit 0 --units-exponent 0
+      #   queries_by_type: --lower-limit 0 --units-exponent 0
+      #   replies: --lower-limit 0 --units-exponent 0
+      #   replies_by_type: --lower-limit 0 --units-exponent 0
+      #   status: --lower-limit 0 --upper-limit 1 --rigid \
+      #   --units-exponent 0
+
+      # The default graph arguments may be overridden by setting the
+      # graph_args_<plugin> variable to the desired arguments.
+
+      #### GRAPH_CATEGORY ####
+
+      # The graph_category value determines the category in which the
+      # pihole_munin_* graphs appear in Munin's interface when drawn.
+      env.graph_category dns
+
+      # The default graph category may be overridden on a per-plugin basis
+      # by setting the graph_category_<plugin> variable to the desired
+      # category.
+
+      #### GRAPH_HEIGHT ####
+
+      # The graph_height value determines the height of the graph in Munin's
+      # interface.
+      env.graph_height 200
+
+      # The graph height may be overridden on a per-plugin basis by setting the
+      # graph_height_<plugin> variable to the desired height.
+
+      #### GRAPH_INFO ####
+
+      # The graph_info_* values determine the information displayed in the
+      # graph's tooltip in Munin's interface.
+
+      # The default graph information is:
+      #   cache: This graph shows Pi-hole's cache
+      #   cache_by_type: This graph shows Pi-hole's cached records by type
+      #   clients: This graph shows Pi-hole's active and total clients
+      #   dnsmasq: This graph shows various Pi-hole dnsmasq statistics
+      #   domains: This graph shows Pi-hole's domains being blocked
+      #   gravity: This graph shows Pi-hole's gravity database statistics
+      #   percent: This graph shows Pi-hole's percent blocked query percentage
+      #   privacy: This graph shows Pi-hole's privacy level
+      #   queries: This graph shows Pi-hole's queries
+      #   queries_by_status: This graph shows Pi-hole's queries by status
+      #   queries_by_type: This graph shows Pi-hole's queries by record type
+      #   replies: This graph shows Pi-hole's replies
+      #   replies_by_type: This graph shows Pi-hole's replies by record type
+      #   status: This graph shows Pi-hole's blocking status
+
+      # The default graph information may be overidden by setting the
+      # graph_info_<plugin> variable to the desired information.
+
+      #### GRAPH_SCALE ####
+
+      # The graph_scale value determines whether the graph is scaled to fit the
+      # data in Munin's interface.
+      env.graph_scale no
+
+      # The graph scaling may be overridden on a per-plugin basis by setting
+      # the graph_scale_<plugin> variable to the desired value (yes/no).
+
+      #### GRAPH_TITLE ####
+
+      # The graph_title_* values determine the title of the graph in Munin's
+      # interface.
+
+      # The default graph titles are:
+      #   cache: Pi-hole cache
+      #   cache_by_type: Pi-hole cache by type
+      #   clients: Pi-hole clients
+      #   dnsmasq: Pi-hole dnsmasq
+      #   domains: Pi-hole domains being blocked
+      #   gravity: Pi-hole gravity database
+      #   percent: Pi-hole percent blocked
+      #   privacy: Pi-hole privacy level
+      #   queries: Pi-hole queries
+      #   queries_by_status: Pi-hole queries by status
+      #   queries_by_type: Pi-hole queries by type
+      #   replies: Pi-hole replies
+      #   replies_by_type: Pi-hole replies by type
+      #   status: Pi-hole status
+
+      # The default graph titles may be overridden by setting the
+      # graph_title_<plugin> variable to the desired title.
+
+      #### GRAPH_VLABEL ####
+
+      # The graph_vlabel_* values determine the vertical label of the graph
+      # in Munin's interface.
+
+      # The default graph vertical labels are:
+      #   cache: cached records
+      #   cache_by_type: cached records
+      #   clients: clients
+      #   dnsmasq: count
+      #   domains: domains being blocked
+      #   gravity: count
+      #   percent: percent blocked
+      #   privacy: show all / 1 / 2 / anonymous
+      #   queries: queries
+      #   queries_by_status: queries
+      #   queries_by_type: queries
+      #   replies: replies
+      #   replies_by_type: replies
+      #   status: unknown / disabled / enabled
+
+      # The default graph vertical labels may be overridden by setting the
+      # graph_vlabel_<plugin> variable to the desired label.
+
+      #### GRAPH_WIDTH ####
+
+      # The graph_width value determines the width of the graph in Munin's
+      # interface.
+      env.graph_width 400
+
+      # The graph width may be overridden on a per-plugin basis by setting the
+      # graph_width_<plugin> variable to the desired width.
+
+      ### FIELDS ###
+
+      # The following variables determine how graphed fields are displayed in
+      # Munin's interface.
+
+      #### FIELDNAME.COLOUR ####
+
+      # Attribute: {fieldname}.colour
+      # Value: Hexadecimal colour code
+      # Type: optional
+      # Description: Custom specification of colour for drawing curve.
+      # Available since 1.2.5 and 1.3.3.
+      # Default: Selected by order sequence from Munin standard colour set
+
+      # The format for the variables is:
+      #   env.<plugin>_<key>_colour
+
+      # The plugin is the name of the plugin, e.g. cache, clients, etc.
+
+      # The key is the name of the metric, e.g. evicted, active, etc.
+
+      # The format for the values is three or six hexadecimal digits
+      # with or without a leading hash (#) character.
+      # E.g. #FF0000, 00FF00, 0000FF, #F00, F0F, 0F0, 0F00FF, etc.
+
+      #### FIELDNAME.DRAW ####
+
+      # Attribute: {fieldname}.draw
+      # Value: AREA, LINE, LINE[n], STACK, AREASTACK, LINESTACK, LINESTACK[n]
+      # Type: optional
+      # Description: Determines how the data points are displayed in the graph.
+      # The 'LINE' takes an optional width suffix, commonly LINE1, LINE2, etc…
+
+      # The *STACK values are specific to munin and makes the first a LINE,
+      # LINE[n] or AREA datasource, and the rest as STACK.
+      # Default: LINE1 since Munin version 2.0.
+
+      # The format for the variables is:
+      #   env.<plugin>_<key>_draw
+
+      # The format for the values is the draw style to be used.
+      # E.g. LINE1, LINE2, AREA, STACK, etc.
+
+      #### FIELDNAME.GRAPH ####
+
+      # Attribute: {fieldname}.graph
+      # Value: yes|no
+      # Type: optional
+      # Description: Determines if the data source should be visible in
+      # the generated graph.
+      # Default: yes
+
+      # The format for the variables is:
+      #   env.<plugin>_<key>_graph
+
+      # The format for the values is either yes or no.
+
+      #### FIELDNAME.INFO ####
+
+      # Attribute: {fieldname}.info
+      # Value: html text
+      # Type: optional
+      # Description: Explanation on the data source in this field. The Info is
+      # displayed in the field description table on the detail web page of the
+      # graph.
+
+      # The format for the variables is:
+      #   env.<plugin>_<key>_info
+
+      # The format for the values is a string containing the information to be
+      # displayed in the graph's tooltip in Munin's interface.
+
+      #### FIELDNAME.LABEL ####
+
+      # Attribute: {fieldname}.label
+      # Value: anything except # and \
+      # Type: required
+      # Description: The label used in the legend for the graph on the HTML
+      # page.
+
+      # The format for the variables is:
+      #   env.<plugin>_<key>_label
+
+      # The format for the values is a string containing the label to be
+      # displayed in the graph's legend in Munin's interface.
+      # The label can contain any special characters except hash (#) or
+      # or forward slash (\).
+
+      #### FIELDNAME.TYPE ####
+
+      # Attribute: {fieldname}.type
+      # Value: GAUGE|COUNTER|DERIVE|ABSOLUTE
+      # Type: optional
+      # Description: Sets the RRD Data Source Type for this field.
+      # The values must be written in capitals. The type used may
+      # introduce restrictions for {fieldname.value}.
+      # Default: GAUGE
+
+      # The type of the field determines how the data is interpreted
+      # by Munin's graphing engine. The type may be one of the following:
+      #   GAUGE: A value that can go up and down, e.g. temperature, disk
+      #   usage, etc.
+      #   COUNTER: A value that only goes up, e.g. number of requests, bytes
+      #   sent, etc.
+      #   DERIVE: A value that can go up and down, but is derived from a
+      #   counter, e.g. network traffic, etc.
+      #   ABSOLUTE: A value that is an absolute number, e.g. number of users.
+        
+      # The format for the variables is:
+      #   env.<plugin>_<key>_type
+
+      # The format for the values is the type of graph to be used.
+      # E.g. GAUGE, DERIVE, COUNTER, ABSOLUTE, etc.
+
+      ### MISCELLANEOUS ###
+
+      #### USER AND GROUP ####
+
+      # The user these plugins should run as.
+      # The pihole user has access to the CLI password by default.
+      user pihole
+
+      # The group these plugins should run as.
+      # The pihole group has access to the CLI password by default.
+      group pihole
+
+      #### STATEFULNESS ####
+
+      # API responses are cached to reduce the number of requests made to the
+      # Pi-hole API. This variable determines the time (in seconds) before
+      # cached responses are considered stale.
+      env.state_ttl 120
+
+      # The *_state_ttl variables can be used to override the default state_ttl
+      # value on a per-plugin basis.
+
+      # The default state ttl may be overridden by setting the
+      # <plugin>_state_ttl variable to the desired value.
+
+      # The session_ttl variable determines the time (in seconds) before cached
+      # session IDs are considered stale.
+
+      # This variable is only used if SESSION_CACHE is set to 1.
+      env.session_ttl 300
 ```
 
 ---
