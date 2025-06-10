@@ -5,13 +5,13 @@
 | Command         | Description                                                          |
 |-----------------|----------------------------------------------------------------------|
 | `-a`, `admin`   | [Manage plugin configuration and installation.](#admin)              |
-| `autoconf`      | Auto-configuration support. (Munin)                                  |
-| `config`        | Output plugin configuration. (Munin)                                 |
-| `fetch`         | Output plugin data. (Munin)                                          |
+| `autoconf`      | Check if the plugin can be useful on this host.                      |
+| `config`        | Generate the plugin configuration.                                   |
+| `fetch`         | Fetch and format the data for Munin to process.                      |
 | `-h`, `help`    | [Show detailed help information.](#help)                             |
-| `suggest`       | Munin wildcard plugin suggestion support. (Munin)                    |
-| `-v`, `version` | [Display plugin version and optionally check for updates.](#version) |
 | `setpassword`   | Shortcut to set the `pihole_password`.                               |
+| `suggest`       | List available plugins.                                              |
+| `-v`, `version` | [Display plugin version and optionally check for updates.](#version) |
 
 ---
 
@@ -29,12 +29,12 @@ Performs administrative plugin functions.
 | Subcommand                         | Description                                        |
 |------------------------------------|----------------------------------------------------|
 | `-A`, `add`                        | Add or update a plugin configuration variable.     |
-| `-r`, `remove`                     | Remove a variable from the plugin configuration.   |
-| `-l`, `list`                       | List all configured plugin variables.              |
-| `-e`, `-i`, `enable`, `install`    | Install `pihole_munin_` and enable all plugins.    |
 | `-d`, `-u`, `disable`, `uninstall` | Disable all plugins and uninstall `pihole_munin_`. |
-| `-U`, `update`                     | Update `pihole_munin_` to the latest version.      |
+| `-e`, `-i`, `enable`, `install`    | Install `pihole_munin_` and enable all plugins.    |
+| `-l`, `list`                       | List all configured plugin variables.              |
 | `-p`, `password`                   | Set the `pihole_password`.                         |
+| `-r`, `remove`                     | Remove a variable from the plugin configuration.   |
+| `-U`, `update`                     | Update `pihole_munin_` to the latest version.      |
 
 | Option            | Description                                              |
 |-------------------|----------------------------------------------------------|
@@ -55,32 +55,6 @@ Variables should be passed without the `env.` prefix and without quotes. Spaces 
 Example:
 ```sh
 ./pihole_munin_ admin add host 192.168.1.10
-```
-
-#### `remove`
-* Usage: `pihole_munin_ admin <var>`
-
-| Subcommand     | Description                                      |
-|----------------|--------------------------------------------------|
-| `-r`, `remove` | Remove a variable from the plugin configuration. |
-
-**Example:**
-```sh
-./pihole_munin_ admin remove host
-```
-
-#### `list`
-* Usage: `pihole_munin_ admin list`
-
-| Subcommand   | Description                           |
-|--------------|---------------------------------------|
-| `-l`, `list` | List all configured plugin variables. |
-
-Sensitive variables (e.g., passwords) will be masked.
-
-**Example:**
-```sh
-./pihole_munin_ admin list
 ```
 
 #### `enable`
@@ -118,6 +92,32 @@ This command will remove all pihole_munin_ plugins from the Munin node and delet
 ./pihole_munin_ admin disable --confirm
 ```
 
+#### `list`
+* Usage: `pihole_munin_ admin list`
+
+| Subcommand   | Description                           |
+|--------------|---------------------------------------|
+| `-l`, `list` | List all configured plugin variables. |
+
+Sensitive variables (e.g., passwords) will be masked.
+
+**Example:**
+```sh
+./pihole_munin_ admin list
+```
+
+#### `remove`
+* Usage: `pihole_munin_ admin <var>`
+
+| Subcommand     | Description                                      |
+|----------------|--------------------------------------------------|
+| `-r`, `remove` | Remove a variable from the plugin configuration. |
+
+**Example:**
+```sh
+./pihole_munin_ admin remove host
+```
+
 #### `update`
 * Usage: `pihole_munin_ admin update [<option>]`
 
@@ -151,19 +151,88 @@ Equivalent to:
 ./pihole_munin_ admin add pihole_password [<password>]
 ```
 
+### `autoconf`
+* Usage: `pihole_munin_ autoconf`
+
+| Command    | Description                                     |
+|------------|-------------------------------------------------|
+| `autoconf` | Check if the plugin can be useful on this host. |
+
+A plugin with a capabilities=autoconf magic marker will first be invoked with autoconf as the sole argument.
+
+### `config`
+* Usage: `pihole_munin_ config`
+
+| Command  | Description                        |
+|----------|------------------------------------|
+| `config` | Generate the plugin configuration. |
+
+The config output describes the plugin and the graph it creates.
+
+The full set of attributes you can use is found in the [config reference](https://guide.munin-monitoring.org/en/master/reference/plugin).
+
+### `fetch`
+* Usage: `pihole_munin_ fetch`
+
+| Command | Description                                     |
+|---------|-------------------------------------------------|
+| `fetch` | Fetch and format the data for Munin to process. |
+
+When the node receives a fetch command for a plugin, the plugin is invoked without any arguments on the command line and is expected to emit one or more `field.value` attribute values.
+
 ### `help`
 * Usage: `pihole_munin_ help [<command>] [<subcommand>]`
 
 Displays general or detailed help for commands and subcommands.
 
-| Subcommand   | Description           |
-|--------------|-----------------------|
+| Subcommand   | Description                       |
+|--------------|-----------------------------------|
 | `-h`, `help` | Show detailed `help` information. |
 
 **Examples:**
 ```sh
 ./pihole_munin_ help admin add
 ```
+
+### `setpassword`
+* Usage: `pihole_munin_ setpassword [<password>]`
+
+| Command       | Description                            |
+|---------------|----------------------------------------|
+| `setpassword` | Shortcut to set the `pihole_password`. |
+
+If no password is provided, you will be prompted to enter it securely.
+
+Equivalent to:
+```sh
+./pihole_munin_ admin add pihole_password [<password>]
+```
+
+### `suggest`
+* Usage: `pihole_munin_ suggest`
+
+| Command   | Description             |
+|-----------|-------------------------|
+| `suggest` | List available plugins. |
+
+Munin creates one graph per plugin.
+
+To create many graphs from one plugin, you can write a wildcard plugin. These plugins take one or more bits of configuration from the file name it is run as.
+
+### `test`
+* Usage: `pihole_munin_ test [<option>]`
+
+| Command                | Description                     |
+|------------------------|---------------------------------|
+| `-t`, `--test-plugins` | Test all pihole_munin_ plugins. |
+
+This will run the config and fetch commands for each plugin, and report any errors encountered during the process.
+
+| Option            | Description                                              |
+|-------------------|----------------------------------------------------------|
+| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
+| `-V`, `--verbose` | Show detailed output for each plugin during the test.    |
+
 
 ### `version`
 * Usage: `pihole_munin_ version [<option>]`
@@ -182,18 +251,4 @@ If not skipped, a check for a newer version will be performed using a remote DNS
 ```sh
 ./pihole_munin_ version
 ./pihole_munin_ version --skip-version-check
-```
-
-### `setpassword`
-* Usage: `pihole_munin_ setpassword [<password>]`
-
-| Command       | Description                            |
-|---------------|----------------------------------------|
-| `setpassword` | Shortcut to set the `pihole_password`. |
-
-If no password is provided, you will be prompted to enter it securely.
-
-Equivalent to:
-```sh
-./pihole_munin_ admin add pihole_password [<password>]
 ```
