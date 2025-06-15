@@ -4,7 +4,7 @@
 * Disable pihole_munin_ plugins
 
 ```sh
-./pihole_munin_ admin disable
+./pihole_munin_ admin uninstall
 ```
 
 * Or, disable all plugins and uninstall pihole_munin_

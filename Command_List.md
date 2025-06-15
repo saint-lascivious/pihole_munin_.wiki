@@ -1,52 +1,53 @@
 # Command List
-* List of `pihole_munin_` commands
+Command List as of `pihole_munin_` version: 6.0.0
 
-## Basic Command List
-| Command         | Description                                                          |
-|-----------------|----------------------------------------------------------------------|
-| `-a`, `admin`   | [Manage plugin configuration and installation.](#admin)              |
-| `autoconf`      | Check if the plugin can be useful on this host.                      |
-| `config`        | Generate the plugin configuration.                                   |
-| `fetch`         | Fetch and format the data for Munin to process.                      |
-| `-h`, `help`    | [Show detailed help information.](#help)                             |
-| `setpassword`   | Shortcut to set the `pihole_password`.                               |
-| `suggest`       | List available plugins.                                              |
-| `-v`, `version` | [Display plugin version and optionally check for updates.](#version) |
+# pihole_munin_ Command List
+
+This document provides a comprehensive list of commands available in the `pihole_munin_` plugin, including but not limited to their usage, options, and description.
+
+| Command                      | Description                                                          |
+|------------------------------|----------------------------------------------------------------------|
+| `-a`, `admin`, `--admin`     | [Manage plugin configuration and installation.](#admin)              |
+| `autoconf`                   | [Check if the plugin can be useful on this host.](#autoconf)         |
+| `config`                     | [Generate the plugin configuration.](#config)                        |
+| `fetch`                      | [Fetch and format the data for Munin to process.](#fetch)            |
+| `-h`, `help`, `--help`       | [Show detailed help information.](#help)                             |
+| `setpassword`                | [Shortcut to set the `pihole_password`.](#setpassword)               |
+| `suggest`                    | [List available plugins.](#suggest)                                  |
+| `-v`, `version`, `--version` | [Display plugin version and optionally check for updates.](#version) |
 
 ---
-
-## Expanded Command List
 
 ### `admin`
 * Usage: `pihole_munin_ admin <subcommand> [<option>]`
 
-| Command       | Description                                   |
-|---------------|-----------------------------------------------|
-| `-a`, `admin` | Manage plugin configuration and installation. |
+| Command                  | Description                                   |
+|--------------------------|-----------------------------------------------|
+| `-a`, `admin`, `--admin` | Manage plugin configuration and installation. |
 
 Performs administrative plugin functions.
 
-| Subcommand                         | Description                                        |
-|------------------------------------|----------------------------------------------------|
-| `-A`, `add`                        | Add or update a plugin configuration variable.     |
-| `-d`, `-u`, `disable`, `uninstall` | Disable all plugins and uninstall `pihole_munin_`. |
-| `-e`, `-i`, `enable`, `install`    | Install `pihole_munin_` and enable all plugins.    |
-| `-l`, `list`                       | List all configured plugin variables.              |
-| `-p`, `password`                   | Set the `pihole_password`.                         |
-| `-r`, `remove`                     | Remove a variable from the plugin configuration.   |
-| `-U`, `update`                     | Update `pihole_munin_` to the latest version.      |
+| Subcommand                       | Description                                                      |
+|----------------------------------|------------------------------------------------------------------|
+| `-A`, `add`, `--add`             | [Add or update a plugin configuration variable.](#add)           |
+| `-i`, `install`, `--install`     | [Install `pihole_munin_` and enable all plugins.](#install)      |
+| `-l`, `list`, `--list`           | [List all configured plugin variables.](#list)                   |
+| `-p`, `password`, `--password`   | [Set the `pihole_password`.](#password)                          |
+| `-r`, `remove`, `--remove`       | [Remove a variable from the plugin configuration.](#remove)      |
+| `-u`, `uninstall`, `--uninstall` | [Disable all plugins and uninstall `pihole_munin_`.](#uninstall) |
+| `-U`, `update`, `--update`       | [Update `pihole_munin_` to the latest version.](#update)         |
 
-| Option            | Description                                              |
-|-------------------|----------------------------------------------------------|
-| `-C`, `--confirm` | Bypass confirmation when self-updating.                  |
-| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
+| Option                       | Description                                          |
+|------------------------------|------------------------------------------------------|
+| `-C`, `confirm`, `--confirm` | Bypass confirmation when self-updating.              |
+| `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
 
 #### `add`
 * Usage: `pihole_munin_ admin add <var> [<val>]`
 
-| Subcommand  | Description                                    |
-|-------------|------------------------------------------------|
-| `-A`, `add` | Add or update a plugin configuration variable. |
+| Subcommand           | Description                                    |
+|----------------------|------------------------------------------------|
+| `-A`, `add`, `--add` | Add or update a plugin configuration variable. |
 
 You will be prompted to enter the value securely if it is sensitive (e.g., password or app_password).
 
@@ -57,39 +58,20 @@ Example:
 ./pihole_munin_ admin add host 192.168.1.10
 ```
 
-#### `enable`
-* Usage: `pihole_munin_ admin enable [<option>]`
+#### `install`
+* Usage: `pihole_munin_ admin install [<option>]`
 
-| Subcommand                      | Description                                     |
-|---------------------------------|-------------------------------------------------|
-| `-e`, `-i`, `enable`, `install` | Install `pihole_munin_` and enable all plugins. |
+| Subcommand                   | Description                                     |
+|------------------------------|-------------------------------------------------|
+| `-i`, `install`, `--install` | Install `pihole_munin_` and enable all plugins. |
 
-| Option            | Description                                              |
-|-------------------|----------------------------------------------------------|
-| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
-
-**Example:**
-```sh
-./pihole_munin_ admin enable
-```
-
-#### `disable`
-* Usage: `pihole_munin_ admin disable [<option>]`
-
-| Subcommand                         | Description                                        |
-|------------------------------------|----------------------------------------------------|
-| `-d`, `-u`, `disable`, `uninstall` | Disable all plugins and uninstall `pihole_munin_`. |
-
-This command will remove all pihole_munin_ plugins from the Munin node and delete the plugin itself.
-
-| Option            | Description                                              |
-|-------------------|----------------------------------------------------------|
-| `-C`, `--confirm` | Confirm the uninstallation of `pihole_munin_`.           |
-| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
+| Option                   | Description                                          |
+|--------------------------|------------------------------------------------------|
+| `-D`, `dry`, `--dry-run` | Show what would be done, without making any changes. |
 
 **Example:**
 ```sh
-./pihole_munin_ admin disable --confirm
+./pihole_munin_ admin install
 ```
 
 #### `list`
@@ -109,28 +91,47 @@ Sensitive variables (e.g., passwords) will be masked.
 #### `remove`
 * Usage: `pihole_munin_ admin <var>`
 
-| Subcommand     | Description                                      |
-|----------------|--------------------------------------------------|
-| `-r`, `remove` | Remove a variable from the plugin configuration. |
+| Subcommand                 | Description                                      |
+|----------------------------|--------------------------------------------------|
+| `-r`, `remove`, `--remove` | Remove a variable from the plugin configuration. |
 
 **Example:**
 ```sh
 ./pihole_munin_ admin remove host
 ```
 
+#### `uninstall`
+* Usage: `pihole_munin_ admin disable [<option>]`
+
+| Subcommand                       | Description                                        |
+|----------------------------------|----------------------------------------------------|
+| `-u`, `uninstall`, `--uninstall` | Disable all plugins and uninstall `pihole_munin_`. |
+
+This command will remove all pihole_munin_ plugins from the Munin node and delete the plugin itself.
+
+| Option                       | Description                                          |
+|------------------------------|------------------------------------------------------|
+| `-C`, `confirm`, `--confirm` | Confirm the uninstallation of `pihole_munin_`.       |
+| `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
+
+**Example:**
+```sh
+./pihole_munin_ admin uninstall --confirm
+```
+
 #### `update`
 * Usage: `pihole_munin_ admin update [<option>]`
 
-| Subcommand     | Description                                   |
-|----------------|-----------------------------------------------|
-| `-U`, `update` | Update `pihole_munin_` to the latest version. |
+| Subcommand                 | Description                                   |
+|----------------------------|-----------------------------------------------|
+| `-U`, `update`, `--update` | Update `pihole_munin_` to the latest version. |
 
 This command will download the latest version from the GitHub repository and replace the current script.
 
-| Option            | Description                                              |
-|-------------------|----------------------------------------------------------|
-| `-C`, `--confirm` | Bypass confirmation when self-updating.                  |
-| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
+| Option                       | Description                                          |
+|------------------------------|------------------------------------------------------|
+| `-C`, `confirm`, `--confirm` | Bypass confirmation when self-updating.              |
+| `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
 
 **Example:**
 ```sh
@@ -140,9 +141,9 @@ This command will download the latest version from the GitHub repository and rep
 #### `password`
 * Usage: `pihole_munin_ admin password [<password>]`
 
-| Subcommand       | Description                |
-|------------------|----------------------------|
-| `-p`, `password` | Set the `pihole_password`. |
+| Subcommand                     | Description                |
+|--------------------------------|----------------------------|
+| `-p`, `password`, `--password` | Set the `pihole_password`. |
 
 If no password is provided, you will be prompted to enter it securely.
 
@@ -185,9 +186,9 @@ When the node receives a fetch command for a plugin, the plugin is invoked witho
 
 Displays general or detailed help for commands and subcommands.
 
-| Subcommand   | Description                       |
-|--------------|-----------------------------------|
-| `-h`, `help` | Show detailed `help` information. |
+| Subcommand             | Description                       |
+|-----------`------------|-----------------------------------|
+| `-h`, `help`, `--help` | Show detailed `help` information. |
 
 **Examples:**
 ```sh
@@ -222,30 +223,31 @@ To create many graphs from one plugin, you can write a wildcard plugin. These pl
 ### `test`
 * Usage: `pihole_munin_ test [<option>]`
 
-| Command                | Description                     |
-|------------------------|---------------------------------|
-| `-t`, `--test-plugins` | Test all pihole_munin_ plugins. |
+| Command                        | Description                     |
+|--------------------------------|---------------------------------|
+| `-t`, `test`, `--test-plugins` | Test all pihole_munin_ plugins. |
 
 This will run the config and fetch commands for each plugin, and report any errors encountered during the process.
 
-| Option            | Description                                              |
-|-------------------|----------------------------------------------------------|
-| `-D`, `--dry-run` | Show what would be done, but without making any changes. |
-| `-V`, `--verbose` | Show detailed output for each plugin during the test.    |
+| Option                       | Description                                           |
+|------------------------------|-------------------------------------------------------|
+| `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes.  |
+| `-O`, `output`, `--output`   | Save the plugin test output to a file.                |
+| `-V`, `verbose`, `--verbose` | Show detailed output for each plugin during the test. |
 
 
 ### `version`
 * Usage: `pihole_munin_ version [<option>]`
 
-| Command           | Description                        |
-|-------------------|------------------------------------|
-| `-v`, `--version` | Display the plugin version string. |
+| Command                      | Description                        |
+|------------------------------|------------------------------------|
+| `-v`, `version`, `--version` | Display the plugin version string. |
 
 If not skipped, a check for a newer version will be performed using a remote DNS TXT record located at `pihole-munin.sainternet.xyz`.
 
-| Option                       | Description                |
-|------------------------------|----------------------------|
-| `-S`, `--skip-version-check` | Skip remote version check. |
+| Option                               | Description                |
+|--------------------------------------|----------------------------|
+| `-S`, `skip`, `--skip-version-check` | Skip remote version check. |
 
 **Examples:**
 ```sh

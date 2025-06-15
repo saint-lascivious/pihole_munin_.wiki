@@ -11,8 +11,15 @@ curl -sSL https://github.com/saint-lascivious/pihole_munin_/raw/master/pihole_mu
 ## Step Two: Install
 * Install pihole_munin_
 ```sh
-./pihole_munin_ admin enable
+./pihole_munin_ admin install
 ```
+
+To see what would be installed, if you wish to do so, you can use `--dry-run`.
+
+```sh
+./pihole_munin_ admin install --dry-run
+```
+
 [command_list]: Command_List
 Refer to the [Command List][command_list] for more detail.
 
