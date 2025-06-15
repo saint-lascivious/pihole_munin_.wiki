@@ -48,7 +48,7 @@ This plugin shows the number of domains being blocked by Pi-hole®.
 ## frequency
 ![alt text][frequency]
 
-[gravity]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_frequency-day.png "This plugin shows various Pi-hole®'s query frequency."
+[frequency]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_frequency-day.png "This plugin shows various Pi-hole®'s query frequency."
 
 This plugin shows various Pi-hole®'s query frequency.
 
@@ -138,6 +138,6 @@ This plugin shows Pi-hole®'s blocking status.
 ## unique
 ![alt text][unique]
 
-[status]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_unique-day.png "This graph shows the number of unique domains queried."
+[unique]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/gallery/pihole_munin_unique-day.png "This graph shows the number of unique domains queried."
 
 This graph shows the number of unique domains queried.
