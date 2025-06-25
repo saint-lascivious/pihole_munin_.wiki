@@ -1,5 +1,5 @@
 # Command List
-Command List as of `pihole_munin_` version: 6.0.0
+Command List as of `pihole_munin_` version: 6.1.0
 
 # pihole_munin_ Command List
 
@@ -39,7 +39,6 @@ Performs administrative plugin functions.
 
 | Option                       | Description                                          |
 |------------------------------|------------------------------------------------------|
-| `-C`, `confirm`, `--confirm` | Bypass confirmation when self-updating.              |
 | `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
 
 #### `add`
@@ -65,13 +64,13 @@ Example:
 |------------------------------|-------------------------------------------------|
 | `-i`, `install`, `--install` | Install `pihole_munin_` and enable all plugins. |
 
-| Option                   | Description                                          |
-|--------------------------|------------------------------------------------------|
-| `-D`, `dry`, `--dry-run` | Show what would be done, without making any changes. |
+| Option                           | Description                                          |
+|----------------------------------|------------------------------------------------------|
+| `-D`, `dry`, `--dry-run`         | Show what would be done, without making any changes. |
 
 **Example:**
 ```sh
-./pihole_munin_ admin install
+./pihole_munin_ admin install --dry-run
 ```
 
 #### `list`
@@ -111,12 +110,11 @@ This command will remove all pihole_munin_ plugins from the Munin node and delet
 
 | Option                       | Description                                          |
 |------------------------------|------------------------------------------------------|
-| `-C`, `confirm`, `--confirm` | Confirm the uninstallation of `pihole_munin_`.       |
 | `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
 
 **Example:**
 ```sh
-./pihole_munin_ admin uninstall --confirm
+./pihole_munin_ admin uninstall --dry-run
 ```
 
 #### `update`
@@ -130,12 +128,11 @@ This command will download the latest version from the GitHub repository and rep
 
 | Option                       | Description                                          |
 |------------------------------|------------------------------------------------------|
-| `-C`, `confirm`, `--confirm` | Bypass confirmation when self-updating.              |
 | `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
 
 **Example:**
 ```sh
-./pihole_munin_ admin update --confirm
+./pihole_munin_ admin update --dry-run
 ```
 
 #### `password`
@@ -204,7 +201,7 @@ Displays general or detailed help for commands and subcommands.
 
 If no password is provided, you will be prompted to enter it securely.
 
-Equivalent to:
+**Equivalent to:**
 ```sh
 ./pihole_munin_ admin add pihole_password [<password>]
 ```
@@ -232,9 +229,13 @@ This will run the config and fetch commands for each plugin, and report any erro
 | Option                       | Description                                           |
 |------------------------------|-------------------------------------------------------|
 | `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes.  |
-| `-O`, `output`, `--output`   | Save the plugin test output to a file.                |
 | `-V`, `verbose`, `--verbose` | Show detailed output for each plugin during the test. |
 
+**Examples:**
+```sh
+./pihole_munin_ test --dry-run
+./pihole_munin_ test --verbose
+```
 
 ### `version`
 * Usage: `pihole_munin_ version [<option>]`

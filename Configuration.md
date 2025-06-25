@@ -1,5 +1,5 @@
 # Configuration
-Configuration as of `pihole_munin_` version: 6.0.0
+Configuration as of `pihole_munin_` version: 6.1.0
 
 ## Sample Config
 Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_munin_`:
@@ -115,27 +115,27 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # The graph_args value determines the arguments passed to Munin's
     # graphing engine.
-    env.graph_args --base 1000 --lower-limit 0
+    env.graph_args --lower-limit 0
 
     # The default graph arguments are:
-    #   cache: --base 1000 --lower-limit 0
-    #   cache_by_type: --base 1000 --lower-limit 0
-    #   clients: --base 1000 --lower-limit 0
-    #   dnsmasq: --base 1000 --lower-limit 0
-    #   domains: --base 1000 --lower-limit 0
-    #   frequency: --base 1000 --lower-limit 0 --slope-mode
-    #   gravity: --base 1000 --lower-limit 0
-    #   overview: --base 1000 --lower-limit 0
-    #   percent: --base 1000 --upper-limit 100 --lower-limit 0 --rigid \
-    #     --slope-mode
-    #   privacy: --base 1000 --upper-limit 3 --lower-limit 0 --rigid
-    #   queries: --base 1000 --lower-limit 0
-    #   queries_by_status: --base 1000 --lower-limit 0
-    #   queries_by_type: --base 1000 --lower-limit 0
-    #   replies: --base 1000 --lower-limit 0
-    #   replies_by_type: --base 1000 --lower-limit 0
-    #   status: --base 1000 --lower-limit -1 --upper-limit 1 --rigid
-    #   unique: --base 1000 --lower-limit 0 --slope-mode
+    #   cache: --lower-limit 0
+    #   cache_by_type: --lower-limit 0
+    #   clients: --lower-limit 0
+    #   dnsmasq: --lower-limit 0
+    #   domains: --lower-limit 0
+    #   frequency: --lower-limit 0
+    #   gravity: --lower-limit 0
+    #   overview: --lower-limit 0
+    #   percent: --upper-limit 100 --lower-limit 0
+    #    
+    #   privacy: --upper-limit 3 --lower-limit 0
+    #   queries: --lower-limit 0
+    #   queries_by_status: --lower-limit 0
+    #   queries_by_type: --lower-limit 0
+    #   replies: --lower-limit 0
+    #   replies_by_type: --lower-limit 0
+    #   status: --lower-limit -1 --upper-limit 1
+    #   unique: --lower-limit 0
 
     # The default graph arguments may be overridden by setting the
     # graph_args_<plugin> variable to the desired arguments.
