@@ -6,7 +6,7 @@ Your assistance is invaluable in helping to keep `pihole_munin_` secure.
 
 | Version   | Support Status     |
 |-----------|--------------------|
-| 6.xx.xx   | ✅                |
+| 6.2.xx    | ✅                |
 | ≤ 5.xx.xx | ❌                |
 
 ---
