@@ -1,33 +1,67 @@
 # Help
 
 ## Help! My graphs aren't showing up!
-[contact]: Contact
-* Be patient
 
-Graphs should be generated at five minute intervals. If you still do not see graphs after this time, try restarting the machine and waiting a further five minutes.
+**Be patient:**  
+Graphs are generated at five-minute intervals. If you don't see any graphs after this time, try restarting your machine and wait another five minutes.
 
-* Check the output of `pihole_munin_ --test`
+---
 
-Example:
+### 1. Check plugin test output
+
+Run the built-in test command to check for plugin or environment issues:
+
 ```sh
 pihole_munin_ --test --verbose
 ```
-This may help illuminate any problems that may exist in the plugin environment and verify any modification(s) theretowards.
 
-* Try to run a plugin manually
+- Use `--verbose` for detailed output.
+- For even more detail, use `--trace` (implies `--verbose` and passes `--debug` to `munin-run`):
 
-Example:
+  ```sh
+  pihole_munin_ --test --trace
+  ```
+
+  **Verbosity progression:**
+  - Default: Only plugin names and success/failure.
+  - `--verbose`: Shows detailed output for each plugin's `config` and `fetch` commands.
+  - `--trace`: All of the above, plus Munin's internal debug output for each plugin.
+
+---
+
+### 2. Try running a plugin manually
+
+You can run a plugin directly to see its output:
+
 ```sh
 sudo munin-run pihole_cache
 ```
 
-This will run the `pihole_cache` plugin and output the results to the terminal.
+This will execute the `pihole_cache` plugin and print its results to the terminal.
 
-* If all else fails
+---
 
-If you still can not get any graphs to display, open an issue in the `pihole_munin_` [issue tracker](https://github.com/saint-lascivious/pihole_munin_/issues) and/or [contact me][contact] for further support.
+### 3. Check the logs
+
+If the above steps don't help, check the Munin node logs for errors:
+
+```sh
+sudo journalctl -u munin-node.service
+```
+
+---
+
+### 4. Still stuck?
+
+If you still can't get any graphs to display:
+
+- [Open an issue in the issue tracker](https://github.com/saint-lascivious/pihole_munin_/issues)
+- Or [contact me directly][contact] for further support.
 
 ---
 
 ## Help! I have a question!
-If you have a question about `pihole_munin_`, start a [discussion](https://github.com/saint-lascivious/pihole_munin_/discussions).
+
+If you have a question about `pihole_munin_`, please start a [discussion](https://github.com/saint-lascivious/pihole_munin_/discussions).
+
+[contact]: Contact
