@@ -1,22 +1,5 @@
-
-[configuration]: Configuration
-[help]: Help
-[home]: Home
-[install]: Install
-[update]: Update
-[uninstall]: Uninstall
-
-[home_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Home.png "Home page."
-[install_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Install.png "Install pihole_munin_."
-[config_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Configuration.png "Configure pihole_munin_."
-[update_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/munin-pihole-plugins/images/icons/Update.png "Update pihole_munin_."
-[help_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/munin-pihole-plugins/images/icons/Help.png "Get help with pihole_munin_."
-[uninstall_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Uninstall.png "Uninstall pihole_munin_."
-[discussions_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Discussions.png "Not sure if you have a bug or issue? Just want to say hello? Discuss pihole_munin_ using the GitHub Discussions platform."
-[bug_report_icon]:https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Bug_Report.png "Report a bug in pihole_munin_."
-
-| ![alt text][home_icon] | ![alt text][install_icon] | ![alt text][config_icon] | ![alt text][update_icon] | ![alt text][help_icon] | ![alt text][uninstall_icon] | ![alt text][discussions_icon] | ![alt text][bug_report_icon] |
+| <a href="Home" title="Home page"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Home.png" alt="Home" style="max-width:48px; height:auto;"></a> | <a href="Install" title="Install pihole_munin_"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Install.png" alt="Install" style="max-width:48px; height:auto;"></a> | <a href="Configuration" title="Configure pihole_munin_"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Configuration.png" alt="Configuration" style="max-width:48px; height:auto;"></a> | <a href="Update" title="Update pihole_munin_"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/munin-pihole-plugins/images/icons/Update.png" alt="Update" style="max-width:48px; height:auto;"></a> | <a href="Help" title="Get help with pihole_munin_"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/munin-pihole-plugins/images/icons/Help.png" alt="Help" style="max-width:48px; height:auto;"></a> | <a href="Uninstall" title="Uninstall pihole_munin_"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Uninstall.png" alt="Uninstall" style="max-width:48px; height:auto;"></a> | <a href="https://github.com/saint-lascivious/pihole_munin_/discussions" title="Ask a question or start a discussion"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Discussions.png" alt="Discussions" style="max-width:48px; height:auto;"></a> | <a href="https://github.com/saint-lascivious/pihole_munin_/issues/new?assignees=saint-lascivious&labels=bug&template=BUG_REPORT.md&title=pihole_munin_%3A+bug+report" title="Report a bug"><img src="https://raw.githubusercontent.com/wiki/saint-lascivious/pihole_munin_/images/icons/Bug_Report.png" alt="Bug Report" style="max-width:48px; height:auto;"></a> |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Home][home] | [Install][install] | [Configuration][configuration] | [Update][update] | [Help][help] | [Uninstall][uninstall] | [Discussions](https://github.com/saint-lascivious/pihole_munin_/discussions) | [Report A Bug](https://github.com/saint-lascivious/pihole_munin_/issues/new?assignees=saint-lascivious&labels=bug&template=BUG_REPORT.md&title=pihole_munin_%3A+bug+report) |
+| [Home](Home) | [Install](Install) | [Configuration](Configuration) | [Update](Update) | [Help](Help) | [Uninstall](Uninstall) | [Discussions](https://github.com/saint-lascivious/pihole_munin_/discussions) | [Report A Bug](https://github.com/saint-lascivious/pihole_munin_/issues/new?assignees=saint-lascivious&labels=bug&template=BUG_REPORT.md&title=pihole_munin_%3A+bug+report) |
 
 <p align="right"><sup><sub>© 2025, saint-lascivious (Hayden Pearce)</sub></sup></p>
