@@ -1,5 +1,4 @@
 # Command List
-Command List as of `pihole_munin_` version: 6.2.0
 
 # pihole_munin_ Command List
 

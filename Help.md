@@ -60,6 +60,19 @@ If you still can't get any graphs to display:
 
 ---
 
+## Command Reference
+
+| Command | Description |
+| ------- | ----------- |
+| `admin install` | Installs and enables all supported plugins automatically. |
+| `admin install --dry-run` | Shows what would be installed/enabled, without making changes. |
+| `admin uninstall` | Disables all plugins and removes symlinks, but leaves the main script. |
+| `admin uninstall --dry-run` | Shows what would be removed/disabled, without making changes. |
+| `admin test` | Validates and lists all available plugins for your system. |
+| `admin help` | Shows usage and available commands. |
+
+---
+
 ## Help! I have a question!
 
 If you have a question about `pihole_munin_`, please start a [discussion](https://github.com/saint-lascivious/pihole_munin_/discussions).
