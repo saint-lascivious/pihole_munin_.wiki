@@ -5,22 +5,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
 ```sh
 [pihole_munin_*]
-    ### PLUGIN SELECTION ###
-
-    # You can override which plugins are enabled by setting the 'plugins' variable.
-    # By default, all valid plugins are enabled:
-    #   cache cache_by_type clients dnsmasq domains frequency gravity overview percent privacy queries queries_by_status queries_by_type replies replies_by_type status unique
-    #
-    # To enable only a subset, set:
-    #   env.plugins cache clients queries
-    #
-    # Invalid plugin names will be skipped with a warning.
-    # Example:
-    #   env.plugins cache clients queries
-    #
-    # Note: This affects install, uninstall, and test commands.
-
-    ### AUTHENTICATION ###
+    ### API AUTHENTICATION ###
 
     #### APPLICATION PASSWORD ####
 
@@ -113,6 +98,52 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     env.unique_unique_domains_crit 1:10000
     env.unique_unique_domains_warn 0:5000
 
+    ### PLUGIN SELECTION ###
+
+    # cache: Shows Pi-hole's cache
+    # cache_by_type: Shows Pi-hole's cached records by type
+    # clients: Shows active and total Pi-hole clients
+    # dnsmasq: Shows various Pi-hole FTLDNS dnsmasq statistics
+    # domains: Shows the number of domains being blocked by Pi-hole
+    # frequency: Shows Pi-hole's query frequency
+    # gravity: Shows various Pi-hole gravity database statistics
+    # overview: Shows an overview of Pi-hole's DNS traffic
+    # percent: Shows Pi-hole's blocked query percentage
+    # privacy: Shows Pi-hole's privacy level
+    # queries: Shows Pi-hole's queries
+    # queries_by_status: Shows Pi-hole's queries by status
+    # queries_by_type: Shows Pi-hole's queries by record type
+    # replies: Shows Pi-hole's replies
+    # replies_by_type: Shows Pi-hole's replies by record type
+    # status: Shows Pi-hole's blocking status
+    # unique: Shows the number of unique domains queried
+    # upstreams: Shows the number of queries sent to each upstream DNS server
+
+    # Note: The 'upstreams' plugin is not enabled at this time, it marks the
+    # deviation from solely anonymouse usage statistics to requiring the long term
+    # query database to be enabled with a lower privacy level.
+
+    # You can override which plugins are enabled by setting the 'plugins' variable.
+    #
+    # To enable only a subset, set:
+    #   env.plugins cache clients queries
+    #
+    # Invalid plugin names will be skipped with a warning.
+    #
+    # Example:
+    #   env.plugins cache clients queries
+    #
+    # Note: This affects the 'install', 'uninstall', and 'test' commands
+    # if executed via 'munin-run'.
+    #
+    # This is somewhat spooky, and ideally should be avoided.
+    #
+    # Use the PLUGINS environment variable to govern the list of plugins selected
+    # for installation, uninstallation, and testing.
+    #
+    # Example:
+    #   PLUGINS="cache clients queries" ./pihole_munin_ admin install
+
     ### GRAPHS ###
 
     # The following variables are used to set the graphing options.
@@ -150,6 +181,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies_by_type: --lower-limit 0
     #   status: --lower-limit -1 --upper-limit 1
     #   unique: --lower-limit 0
+    #   upstreams: --lower-limit 0
 
     # The default graph arguments may be overridden by setting the
     # graph_args_<plugin> variable to the desired arguments.
@@ -198,7 +230,8 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies_by_type: This graph shows Pi-hole's replies by record type
     #   status: This graph shows Pi-hole's blocking status
     #   unique: This graph shows the number of unique domains queried
-
+    #   upstreams: This graph shows the number of queries sent to each
+    #     upstream DNS server
     # The default graph information may be overidden by setting the
     # graph_info_<plugin> variable to the desired information.
 
@@ -234,6 +267,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies_by_type: Pi-hole replies by type
     #   status: Pi-hole status
     #   unique: Pi-hole unique domains
+    #   upstreams: Pi-hole upstream DNS servers
 
     # The default graph titles may be overridden by setting the
     # graph_title_<plugin> variable to the desired title.
@@ -285,6 +319,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies_by_type: replies
     #   status: unknown / disabled / enabled
     #   unique: unique domains
+    #   upstreams: queries / 5 min
 
     # The default graph vertical labels may be overridden by setting the
     # graph_vlabel_<plugin> variable to the desired label.
