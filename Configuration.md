@@ -142,6 +142,9 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # Specify the plugins to be installed via the command line when using the
     # 'admin' command (recommended).
 
+    # Example:
+    #   ./pihole_munin_ admin install cache clients queries
+
     # Or use the PLUGINS environment variable to govern the plugin list
     # when using the 'admin' command.
 
