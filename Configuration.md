@@ -139,8 +139,11 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # This is somewhat spooky, and ideally should be avoided.
 
-    # Use the PLUGINS environment variable to govern the list of plugins selected
-    # for installation, uninstallation, and testing.
+    # Specify the plugins to be installed via the command line when using the
+    # 'admin' command (recommended).
+
+    # Or use the PLUGINS environment variable to govern the plugin list
+    # when using the 'admin' command.
 
     # Example:
     #   PLUGINS="cache clients queries" ./pihole_munin_ admin install
