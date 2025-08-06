@@ -5,26 +5,29 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
 ```sh
 [pihole_munin_*]
-    ### API AUTHENTICATION ###
+    ### AUTHENTICATION ###
 
     #### APPLICATION PASSWORD ####
 
     # A Pi-hole application password may be used to authenticate with the
     # Pi-hole API, this password differs from the web interface password.
+
     # Example:
     #   env.app_password APP_PASSWORD_HERE
 
     #### PI-HOLE PASSWORD ####
 
     # The Pi-hole password may also, but probably shouldn't, be used.
+
     # Example:
     #   env.pihole_password PIHOLE_PASSWORD_HERE
 
     #### CLI PASSWORD ####
 
     # The path at which Pi-hole's CLI password may be found.
-    # If found and readable, this password will be used to authenticate with
-    # the Pi-hole API if no other password is provided.
+
+    # If found and readable, this password will be used to authenticate
+    # with the Pi-hole API if no other password is provided.
     env.cli_password /etc/pihole/cli_pw
 
     ### API ###
@@ -63,7 +66,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # The alert_type is either crit or warn, for critical and warning alerts
     # respectively.
-    
+
     # The format for values is either a single value which represents the
     # maximum value before an alert is triggered, or a range of values 
     # separated by a colon, where an alert will be triggered if the value
@@ -98,7 +101,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     env.unique_unique_domains_crit 1:10000
     env.unique_unique_domains_warn 0:5000
 
-    ### PLUGIN SELECTION ###
+    ### PLUGINS ###
 
     # cache: Shows Pi-hole's cache
     # cache_by_type: Shows Pi-hole's cached records by type
@@ -117,6 +120,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # replies_by_type: Shows Pi-hole's replies by record type
     # status: Shows Pi-hole's blocking status
     # unique: Shows the number of unique domains queried
+
     # upstreams: Shows the number of queries sent to each upstream DNS server
 
     # Note: The 'upstreams' plugin is not enabled at this time, it marks the
@@ -124,23 +128,20 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # query database to be enabled with a lower privacy level.
 
     # You can override which plugins are enabled by setting the 'plugins' variable.
-    #
-    # To enable only a subset, set:
-    #   env.plugins cache clients queries
-    #
+
     # Invalid plugin names will be skipped with a warning.
-    #
+
     # Example:
     #   env.plugins cache clients queries
-    #
-    # Note: This affects the 'install', 'uninstall', and 'test' commands
+
+    # Note: This affects the 'install', 'test' and 'uninstall' commands
     # if executed via 'munin-run'.
-    #
+
     # This is somewhat spooky, and ideally should be avoided.
-    #
+
     # Use the PLUGINS environment variable to govern the list of plugins selected
     # for installation, uninstallation, and testing.
-    #
+
     # Example:
     #   PLUGINS="cache clients queries" ./pihole_munin_ admin install
 
@@ -172,7 +173,6 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   gravity: --lower-limit 0
     #   overview: --lower-limit 0
     #   percent: --upper-limit 100 --lower-limit 0
-    #    
     #   privacy: --upper-limit 3 --lower-limit 0
     #   queries: --lower-limit 0
     #   queries_by_status: --lower-limit 0
@@ -220,7 +220,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   frequency: This graph shows Pi-hole's query frequency
     #   gravity: This graph shows Pi-hole's gravity database statistics
     #   overview: This graph shows an overview of Pi-hole's DNS traffic
-    #   percent: This graph shows Pi-hole's percent blocked query percentage
+    #   percent: This graph shows Pi-hole's blocked query percentage
     #   privacy: This graph shows Pi-hole's privacy level, visit \
     #     https://docs.pi-hole.net/ftldns/privacylevels/ for more information
     #   queries: This graph shows Pi-hole's queries
@@ -232,6 +232,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   unique: This graph shows the number of unique domains queried
     #   upstreams: This graph shows the number of queries sent to each
     #     upstream DNS server
+
     # The default graph information may be overidden by setting the
     # graph_info_<plugin> variable to the desired information.
 
@@ -239,7 +240,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # The graph_scale value determines whether the graph is scaled to fit the
     # data in Munin's interface.
-    env.graph_scale yes
+    env.graph_scale no
 
     # The graph scaling may be overridden on a per-plugin basis by setting
     # the graph_scale_<plugin> variable to the desired value (yes/no).
