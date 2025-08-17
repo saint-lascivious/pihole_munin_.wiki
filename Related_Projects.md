@@ -11,3 +11,6 @@
 * [Pi-hole®](https://pi-hole.net)
 
 * [Pi-hole® on GitHub](https://github.com/pi-hole/pi-hole)
+
+## adguardhome_munin_
+* [adguardhome_munin_ on GitHub](https://github.com/saint-lascivious/adguardhome_munin_)
