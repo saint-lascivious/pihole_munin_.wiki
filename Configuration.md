@@ -309,24 +309,24 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # in Munin's interface.
 
     # The default graph vertical labels are:
-    #   cache: cached records
-    #   cache_by_type: cached records
+    #   cache: RRs / second
+    #   cache_by_type: RRs / second
     #   clients: clients
     #   dnsmasq: count
     #   domains: domains being blocked
     #   frequency: queries / second
     #   gravity: count
-    #   overview: queries in (-) / replies out (+)
+    #   overview: queries in (-) | replies out (+) / second
     #   percent: percent blocked
     #   privacy: show all / 1 / 2 / anonymous
-    #   queries: queries
-    #   queries_by_status: queries
-    #   queries_by_type: queries
-    #   replies: replies
-    #   replies_by_type: replies
+    #   queries: queries / second
+    #   queries_by_status: queries / second
+    #   queries_by_type: queries / second
+    #   replies: replies / second
+    #   replies_by_type: replies / second
     #   status: unknown / disabled / enabled
     #   unique: unique domains
-    #   upstreams: queries / 5 min
+    #   upstreams: queries / second
 
     # The default graph vertical labels may be overridden by setting the
     # graph_vlabel_<plugin> variable to the desired label.
@@ -490,7 +490,10 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # Description: Sets the RRD Data Source Type for this field.
     #   The values must be written in capitals. The type used may
     #   introduce restrictions for {fieldname.value}.
-    # Default: GAUGE
+    # Default: GAUGE or DERIVE, depending on the plugin.
+
+    # The default type is GAUGE for most plugins, but DERIVE for plugins
+    # that deal with counters, such as replies, queries, etc.
 
     # The type of the field determines how the data is interpreted
     # by Munin's graphing engine. The type may be one of the following:
@@ -536,8 +539,12 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # The session_ttl variable determines the time (in seconds) before cached
     # session IDs are considered stale.
 
-    # This variable is only used if SESSION_CACHE is set to 1.
+    # This variable is only used if session_cache is set to 1 (default 0).
     env.session_ttl 300
+
+    # Persistent session caching is disabled by default, but can be enabled
+    # by setting the session_cache variable to 1.
+    env.session_cache 0
 ```
 
 ---

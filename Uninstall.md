@@ -5,10 +5,10 @@
 ```sh
 ./pihole_munin_ admin uninstall
 ```
-- This command disables all plugin symlinks in `/etc/munin/plugins/` and removes plugin files, but does **not** remove the main script.
+- This command disables all plugin symlinks in `/etc/munin/plugins/` and removes plugin files
 - To preview what would be removed, use:
 ```sh
-./pihole_munin_ admin uninstall --dry-run
+./pihole_munin_ admin uninstall dry
 ```
 
 ---

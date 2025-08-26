@@ -23,6 +23,11 @@
     # Run the install script
     ./pihole_munin_ install
     ```
+- If desired, a custom install location can be specified with the `path` option. See `./pihole_munin_ help install` for details.
+- To preview what would be removed, use:
+```sh
+./pihole_munin_ admin install dry
+```
 
 ## Manual
 
@@ -51,7 +56,7 @@
     ```
 
     The full list of plugins is:
-    `pihole_munin_cache`, `pihole_munin_cache_by_type`, `pihole_munin_clients`, `pihole_munin_dnsmasq`, `pihole_munin_domains_blocked`, `pihole_munin_gravity`, `pihole_munin_percent_blocked`, `pihole_munin_privacy_level`, `pihole_munin_queries`, `pihole_munin_queries_by_status`, `pihole_munin_replies_by_type`, and `pihole_munin_blocking_status`.
+    `pihole_munin_cache`, `pihole_munin_cache_by_type`, `pihole_munin_clients`, `pihole_munin_dnsmasq`, `pihole_munin_domains`, `pihole_munin_gravity`, `pihole_munin_percent_blocked`, `pihole_munin_privacy_level`, `pihole_munin_queries`, `pihole_munin_queries_by_status`, `pihole_munin_replies_by_type`, and `pihole_munin_blocking_status`.
 
 4. Restart the Munin node
     ```sh

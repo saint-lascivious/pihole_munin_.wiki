@@ -63,13 +63,15 @@ Example:
 |------------------------------|-------------------------------------------------|
 | `-i`, `install`, `--install` | Install `pihole_munin_` and enable all plugins. |
 
-| Option                           | Description                                          |
-|----------------------------------|------------------------------------------------------|
-| `-D`, `dry`, `--dry-run`         | Show what would be done, without making any changes. |
+| Option                           | Description                                                                    |
+|----------------------------------|--------------------------------------------------------------------------------|
+| `-D`, `dry`, `--dry-run`         | Show what would be done, without making any changes.                           |
+| `-P`, `path`, `--plugins-path`   | Specify a custom path for `pihole_munin_`. (default: /usr/share/munin/plugins) |
 
 **Example:**
 ```sh
 ./pihole_munin_ admin install --dry-run
+./pihole_munin_ admin install --plugins-path /usr/local/share/munin/plugins
 ```
 
 #### `list`
@@ -107,13 +109,15 @@ Sensitive variables (e.g., passwords) will be masked.
 
 This command will remove all pihole_munin_ plugins from the Munin node and delete the plugin itself.
 
-| Option                       | Description                                          |
-|------------------------------|------------------------------------------------------|
-| `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
+| Option                           | Description                                                                    |
+|----------------------------------|--------------------------------------------------------------------------------|
+| `-D`, `dry`, `--dry-run`         | Show what would be done, without making any changes.                           |
+| `-P`, `path`, `--plugins-path`   | Specify a custom path for `pihole_munin_`. (default: /usr/share/munin/plugins) |
 
 **Example:**
 ```sh
 ./pihole_munin_ admin uninstall --dry-run
+./pihole_munin_ admin uninstall --plugins-path /usr/local/share/munin/plugins
 ```
 
 #### `update`
