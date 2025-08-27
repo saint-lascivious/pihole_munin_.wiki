@@ -23,11 +23,9 @@
     # Run the install script
     ./pihole_munin_ install
     ```
-- If desired, a custom install location can be specified with the `path` option. See `./pihole_munin_ help install` for details.
-- To preview what would be removed, use:
-```sh
-./pihole_munin_ admin install dry
-```
+    - If desired, a custom install location can be specified with the `path` option.
+    - A dry run of the installation performed with the `dry` option.
+    - See `./pihole_munin_ help install` for details or the view the full command list can be viewed [here][command_list].
 
 ## Manual
 
