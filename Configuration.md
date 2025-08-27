@@ -87,7 +87,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # percent
     env.percent_percent_blocked_crit 90
-    env.percent_percent_blocked_warn 1:75
+    env.percent_percent_blocked_warn 1:85
 
     # privacy
     env.privacy_privacy_level_crit 1:3
