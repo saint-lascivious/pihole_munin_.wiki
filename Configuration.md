@@ -75,23 +75,9 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # Only individual default values are provided here, the rest are left
     # to the user to configure if desired.
 
-    # clients
-    env.clients_active_crit 100
-    env.clients_active_warn 1:50
-    env.clients_total_crit 0:200
-    env.clients_total_warn 100
-
-    # domains
-    env.domains_domains_being_blocked_crit 1:10000000
-    env.domains_domains_being_blocked_warn 0:5000000
-
     # percent
     env.percent_percent_blocked_crit 90
     env.percent_percent_blocked_warn 1:85
-
-    # privacy
-    env.privacy_privacy_level_crit 1:3
-    env.privacy_privacy_level_warn 3:3
 
     # status
     env.status_blocking_status_crit 0:1
@@ -309,8 +295,8 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # in Munin's interface.
 
     # The default graph vertical labels are:
-    #   cache: RRs / second
-    #   cache_by_type: RRs / second
+    #   cache: resource records / second
+    #   cache_by_type: resource records / second
     #   clients: clients
     #   dnsmasq: count
     #   domains: domains being blocked
