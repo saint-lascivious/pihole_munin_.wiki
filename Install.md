@@ -53,8 +53,11 @@
     # repeat for other plugins as needed
     ```
 
-    The full list of plugins is:
+    The list of default plugins includes:
     `pihole_munin_cache`, `pihole_munin_cache_by_type`, `pihole_munin_clients`, `pihole_munin_dnsmasq`, `pihole_munin_domains`, `pihole_munin_gravity`, `pihole_munin_percent_blocked`, `pihole_munin_privacy_level`, `pihole_munin_queries`, `pihole_munin_queries_by_status`, `pihole_munin_replies_by_type`, and `pihole_munin_blocking_status`.
+
+    Additional plugins:
+    `pihole_munin_top_clients`, `pihole_munin_top_domains`, and `pihole_munin_upstreams`.
 
 4. Restart the Munin node
     ```sh
