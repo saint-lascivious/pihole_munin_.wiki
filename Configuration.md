@@ -77,7 +77,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # percent
     env.percent_percent_blocked_crit 90
-    env.percent_percent_blocked_warn 1:85
+    env.percent_percent_blocked_warn 0:85
 
     # status
     env.status_blocking_status_crit 0:1
@@ -85,40 +85,29 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     ### PLUGINS ###
 
-    # cache: Shows Pi-hole's cache
-    # cache_by_type: Shows Pi-hole's cached records by type
-    # clients: Shows active and total Pi-hole clients
+    # Plugins with an asterisk (*) are enabled by default.
+
+    # cache*: Shows Pi-hole's cache
+    # cache_by_type*: Shows Pi-hole's cached records by type
+    # clients*: Shows active and total Pi-hole clients
     # dnsmasq: Shows various Pi-hole FTLDNS dnsmasq statistics
     # domains: Shows the number of domains being blocked by Pi-hole
-    # frequency: Shows Pi-hole's query frequency
+    # frequency*: Shows Pi-hole's query frequency
     # gravity: Shows various Pi-hole gravity database statistics
-    # overview: Shows an overview of Pi-hole's DNS traffic
-    # percent: Shows Pi-hole's blocked query percentage
+    # overview*: Shows an overview of Pi-hole's DNS traffic
+    # percent*: Shows Pi-hole's blocked query percentage
     # privacy: Shows Pi-hole's privacy level
-    # queries: Shows Pi-hole's queries
-    # queries_by_status: Shows Pi-hole's queries by status
-    # queries_by_type: Shows Pi-hole's queries by record type
-    # replies: Shows Pi-hole's replies
-    # replies_by_type: Shows Pi-hole's replies by record type
+    # queries*: Shows Pi-hole's queries
+    # queries_by_status*: Shows Pi-hole's queries by status
+    # queries_by_type*: Shows Pi-hole's queries by record type
+    # replies*: Shows Pi-hole's replies
+    # replies_by_type*: Shows Pi-hole's replies by record type
     # status: Shows Pi-hole's blocking status
     # unique: Shows the number of unique domains queried by Pi-hole
-
     # top_clients: Shows Pi-hole's top clients by query count
     # top_domains: Shows Pi-hole's top domains by query count
     # upstreams: Shows the query counts for each of Pi-hole's upstream destinations
-
-    # Note: The 'top_clients', 'top_domains', and 'upstreams' plugins are
-    # not enabled by default due to privacy consideration and privacy level
-    # restriction.
-
-    # top_domains: Requires Pi-hole privacy level 0 ("show everything"). \
-    #   Disabled at levels 1, 2, and 3.
-    # top_clients: Requires Pi-hole privacy level 0 or 1 \
-    #   ("hide domains"). Disabled at levels 2 and 3.
-    # upstreams: Requires Pi-hole privacy level 0, 1, or 2 \
-    #   ("hide domains and clients"). Disabled at level 3.
-
-    # If your Pi-hole privacy level is set higher, these plugins will not display data.
+    # version: Shows the version status of Pi-hole components
 
     # You can override which plugins are enabled by setting the 'plugins' variable.
 
@@ -137,6 +126,11 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # Example:
     #   ./pihole_munin_ admin install cache clients queries
+
+    # If 'all' is specified as a plugin, all available plugins will be enabled.
+
+    # Example:
+    #   ./pihole_munin_ admin install all
 
     # Or use the PLUGINS environment variable to govern the plugin list
     # when using the 'admin' command.
@@ -180,10 +174,10 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies_by_type: --lower-limit 0
     #   status: --lower-limit -1 --upper-limit 1
     #   unique: --lower-limit 0
-
     #   top_clients: --lower-limit 0
     #   top_domains: --lower-limit 0
     #   upstreams: --lower-limit 0
+    #   version: --lower-limit -1 --upper-limit 1
 
     # The default graph arguments may be overridden by setting the
     # graph_args_<plugin> variable to the desired arguments.
@@ -232,11 +226,11 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies_by_type: This graph shows Pi-hole's replies by record type
     #   status: This graph shows Pi-hole's blocking status
     #   unique: This graph shows the number of unique domains queried
-
     #   top_clients: This graph shows Pi-hole's top clients by query count
     #   top_domains: This graph shows Pi-hole's top domains by query count
     #   upstreams: This graph shows the query counts for each of Pi-hole's \
     #     upstream destinations
+    #   version: This graph shows the version status of Pi-hole components
 
     # The default graph information may be overidden by setting the
     # graph_info_<plugin> variable to the desired information.
@@ -273,10 +267,10 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies_by_type: Pi-hole replies by type
     #   status: Pi-hole status
     #   unique: Pi-hole unique domains
-
     #   top_clients: Pi-hole top clients
     #   top_domains: Pi-hole top domains
     #   upstreams: Pi-hole upstream DNS servers
+    #   version: Pi-hole version status
 
     # The default graph titles may be overridden by setting the
     # graph_title_<plugin> variable to the desired title.
@@ -332,6 +326,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   top_clients: queries / second
     #   top_domains: queries / second
     #   upstreams: queries / second
+    #   version: unknown / up-to-date / update available
 
     # The default graph vertical labels may be overridden by setting the
     # graph_vlabel_<plugin> variable to the desired label.
