@@ -103,9 +103,9 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # replies*: Shows Pi-hole's replies
     # replies_by_type*: Shows Pi-hole's replies by record type
     # status: Shows Pi-hole's blocking status
-    # unique: Shows the number of unique domains queried by Pi-hole
     # top_clients: Shows Pi-hole's top clients by query count
     # top_domains: Shows Pi-hole's top domains by query count
+    # unique*: Shows the number of unique domains queried by Pi-hole
     # upstreams: Shows the query counts for each of Pi-hole's upstream destinations
     # version: Shows the version status of Pi-hole components
 
@@ -173,9 +173,9 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies: --lower-limit 0
     #   replies_by_type: --lower-limit 0
     #   status: --lower-limit -1 --upper-limit 1
-    #   unique: --lower-limit 0
     #   top_clients: --lower-limit 0
     #   top_domains: --lower-limit 0
+    #   unique: --lower-limit 0
     #   upstreams: --lower-limit 0
     #   version: --lower-limit -1 --upper-limit 1
 
@@ -225,11 +225,11 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies: This graph shows Pi-hole's replies
     #   replies_by_type: This graph shows Pi-hole's replies by record type
     #   status: This graph shows Pi-hole's blocking status
-    #   unique: This graph shows the number of unique domains queried
     #   top_clients: This graph shows Pi-hole's top clients by query count
     #   top_domains: This graph shows Pi-hole's top domains by query count
     #   upstreams: This graph shows the query counts for each of Pi-hole's \
     #     upstream destinations
+    #   unique: This graph shows the number of unique domains queried
     #   version: This graph shows the version status of Pi-hole components
 
     # The default graph information may be overidden by setting the
@@ -266,9 +266,9 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies: Pi-hole replies
     #   replies_by_type: Pi-hole replies by type
     #   status: Pi-hole status
-    #   unique: Pi-hole unique domains
     #   top_clients: Pi-hole top clients
     #   top_domains: Pi-hole top domains
+    #   unique: Pi-hole unique domains
     #   upstreams: Pi-hole upstream DNS servers
     #   version: Pi-hole version status
 
@@ -321,10 +321,9 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies: replies / second
     #   replies_by_type: replies / second
     #   status: unknown / disabled / enabled
-    #   unique: unique domains
-
     #   top_clients: queries / second
     #   top_domains: queries / second
+    #   unique: domains / second
     #   upstreams: queries / second
     #   version: unknown / up-to-date / update available
 
