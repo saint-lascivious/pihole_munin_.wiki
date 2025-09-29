@@ -89,7 +89,7 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
 
     # cache*: Shows Pi-hole's cache
     # cache_by_type*: Shows Pi-hole's cached records by type
-    # clients*: Shows active and total Pi-hole clients
+    # clients: Shows active and total Pi-hole clients
     # dnsmasq: Shows various Pi-hole FTLDNS dnsmasq statistics
     # domains: Shows the number of domains being blocked by Pi-hole
     # frequency*: Shows Pi-hole's query frequency
@@ -108,6 +108,23 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # unique*: Shows the number of unique domains queried by Pi-hole
     # upstreams: Shows the query counts for each of Pi-hole's upstream destinations
     # version: Shows the version status of Pi-hole components
+
+    # The top N clients and top N domains shown in the top_clients
+    # and top_domains plugins may be configured by setting the
+    # global top_n variable, or by setting the top_clients_top_n and
+    # or top_domains_top_n variables respectively.
+
+    # The format for the variables is:
+    #   env.top_n
+    #   env.<plugin>_top_n
+
+    # Plugins: top_clients, top_domains
+
+    # The format for the values is a numerical value representing the
+    # number of clients or domains to be shown in the graph.
+
+    # The default value is 25, the maximum and minimum values are 100 and 1
+    # respectively.
 
     # You can override which plugins are enabled by setting the 'plugins' variable.
 
@@ -544,48 +561,4 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # Persistent session caching is disabled by default, but can be enabled
     # by setting the session_cache variable to 1.
     env.session_cache 0
-```
-
----
-
-## Plugin Configuration
-The plugin can be configured manually, or via the command line using the admin command.
-
-E.g.
-
-```sh
-./pihole_munin_ admin add <var> [<val>]
-./pihole_munin_ admin remove <var>
-./pihole_munin_ admin list
-```
-
-Variables SHOULD be entered without the env. prefix, and values SHOULD be without encapsulating quotation.
-
-E.g.
-
-```sh
-  ./pihole_munin_ admin add graph_category dns
-  ./pihole_munin_ admin add clients_active_warn 1:50
-  ./pihole_munin_ admin add clients_total_warn 100
-```
-
-Sensitive variables such as the Application or Pi-hole Passwords get special carve-outs in the admin command.
-
-Firstly, if entered without a value, both the 'app_password' and 'pihole_password' variables trigger a prompt to enter (and confirm) the password interactively.
-
-E.g.
-
-```sh
-./pihole_munin_ admin add app_password
-./pihole_munin_ admin add pihole_password
-```
-
-Secondly, if entered with the value 'nopassword', 'none' or 'null', the 'pihole_password' is set to an empty string (internally).
-
-E.g.
-
-```sh
-./pihole_munin_ admin add pihole_password nopassword
-./pihole_munin_ admin add pihole_password none
-./pihole_munin_ admin add pihole_password null
 ```
