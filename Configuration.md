@@ -242,8 +242,10 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #   replies: This graph shows Pi-hole's replies
     #   replies_by_type: This graph shows Pi-hole's replies by record type
     #   status: This graph shows Pi-hole's blocking status
-    #   top_clients: This graph shows Pi-hole's top clients by query count
-    #   top_domains: This graph shows Pi-hole's top domains by query count
+    #   top_clients: This graph shows Pi-hole's top clients by query count \
+    #     (max <top_n> clients)
+    #   top_domains: This graph shows Pi-hole's top domains by query count \
+    #     (max <top_n> domains)
     #   upstreams: This graph shows the query counts for each of Pi-hole's \
     #     upstream destinations
     #   unique: This graph shows the number of unique domains queried
@@ -501,24 +503,24 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     #### FIELDNAME.TYPE ####
 
     # Attribute: {fieldname}.type
-    # Value: GAUGE|COUNTER|DERIVE|ABSOLUTE
+    # Value: DERIVE|GAUGE|COUNTER|ABSOLUTE
     # Type: optional
     # Description: Sets the RRD Data Source Type for this field.
     #   The values must be written in capitals. The type used may
     #   introduce restrictions for {fieldname.value}.
-    # Default: GAUGE or DERIVE, depending on the plugin.
+    # Default: DERIVE or GAUGE, depending on the plugin.
 
-    # The default type is GAUGE for most plugins, but DERIVE for plugins
-    # that deal with counters, such as replies, queries, etc.
+    # The default type is DERIVE for most plugins, and GAUGE for
+    # the remainder.
 
     # The type of the field determines how the data is interpreted
     # by Munin's graphing engine. The type may be one of the following:
-    #   GAUGE: A value that can go up and down, e.g. temperature, disk
-    #   usage, etc.
-    #   COUNTER: A value that only goes up, e.g. number of requests, bytes
-    #   sent, etc.
     #   DERIVE: A value that can go up and down, but is derived from a
-    #   counter, e.g. network traffic, etc.
+    #     counter, e.g. network traffic, etc.
+    #   GAUGE: A value that can go up and down, e.g. temperature, disk
+    #     usage, etc.
+    #   COUNTER: A value that only goes up, e.g. number of requests, bytes
+    #     sent, etc.
     #   ABSOLUTE: A value that is an absolute number, e.g. number of users.
 
     # The format for the variables is:
