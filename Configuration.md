@@ -126,18 +126,6 @@ Sample `/etc/munin/plugin-conf.d/pihole_munin_` configuration file for `pihole_m
     # The default value is 25, the maximum and minimum values are 100 and 1
     # respectively.
 
-    # You can override which plugins are enabled by setting the 'plugins' variable.
-
-    # Invalid plugin names will be skipped with a warning.
-
-    # Example:
-    #   env.plugins cache clients queries
-
-    # Note: This affects the 'install', 'test' and 'uninstall' commands
-    # if executed via 'munin-run'.
-
-    # This is somewhat spooky, and ideally should be avoided.
-
     # Specify the plugins to be installed via the command line when using the
     # 'admin' command (recommended).
 

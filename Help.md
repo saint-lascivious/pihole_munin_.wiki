@@ -7,29 +7,7 @@ Graphs are generated at five-minute intervals. If you don't see any graphs after
 
 ---
 
-### 1. Check plugin test output
-
-Run the built-in test command to check for plugin or environment issues:
-
-```sh
-pihole_munin_ --test --verbose
-```
-
-- Use `--verbose` for detailed output.
-- For even more detail, use `--trace` (implies `--verbose` and passes `--debug` to `munin-run`):
-
-  ```sh
-  pihole_munin_ --test --trace
-  ```
-
-  **Verbosity progression:**
-  - Default: Only plugin names and success/failure.
-  - `--verbose`: Shows detailed output for each plugin's `config` and `fetch` commands.
-  - `--trace`: All of the above, plus Munin's internal debug output for each plugin.
-
----
-
-### 2. Try running a plugin manually
+### 1. Try running a plugin manually
 
 You can run a plugin directly to see its output:
 
@@ -68,7 +46,6 @@ If you still can't get any graphs to display:
 | `admin install --dry-run` | Shows what would be installed/enabled, without making changes. |
 | `admin uninstall` | Disables all plugins and removes symlinks, but leaves the main script. |
 | `admin uninstall --dry-run` | Shows what would be removed/disabled, without making changes. |
-| `admin test` | Validates and lists all available plugins for your system. |
 | `admin help` | Shows usage and available commands. |
 
 ---

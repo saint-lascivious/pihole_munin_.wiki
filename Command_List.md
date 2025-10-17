@@ -220,32 +220,6 @@ Munin creates one graph per plugin.
 
 To create many graphs from one plugin, you can write a wildcard plugin. These plugins take one or more bits of configuration from the file name it is run as.
 
-### `test`
-* Usage: `pihole_munin_ test [<option>]`
-
-Test all `pihole_munin_` plugins.
-
-| Command                        | Description                     |
-|--------------------------------|---------------------------------|
-| `-t`, `test`, `--test-plugins` | Test all pihole_munin_ plugins. |
-
-This will run the config and fetch commands for each plugin, and report any errors encountered during the process.
-
-| Option                       | Description                                          |
-|------------------------------|------------------------------------------------------|
-| `-D`, `dry`, `--dry-run`     | Show what would be done, without making any changes. |
-| `-T`, `trace`, `--trace`     | Show detailed plugin output during the test.         |
-| `-V`, `verbose`, `--verbose` | Show plugin output during the test.                  |
-
-Note: `--trace` implies `--verbose` and passes `--debug` to `munin-run`.
-
-**Examples:**
-```sh
-./pihole_munin_ test --dry-run
-./pihole_munin_ test --trace
-./pihole_munin_ test --verbose
-```
-
 ### `version`
 * Usage: `pihole_munin_ version [<option>]`
 
